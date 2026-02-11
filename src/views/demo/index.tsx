@@ -1,39 +1,12 @@
-import {Button, Input, Label, Select, Switch, Checkbox} from "shared/ui";
 import {useModal} from "shared/hook";
-import {InputField, SelectField, SwitchField} from "shared/ui/form-group-component.tsx";
 import {useForm} from "react-hook-form";
-import { Step1 } from "./component/step1";
-import { Step2 } from "./component/step2";
-import { Step3 } from "./component/step3";
-import {StepByStep} from "shared/ui/step-by-step.tsx";
-import {CreateStepContext} from "shared/ui/StepContext.tsx";
-import {useCallback, useState} from "react";
+import {Button, Input, Label, Select, Switch, Checkbox} from "shared/ui";
+import {InputField, SelectField, SwitchField} from "shared/ui/form-group-component.tsx";
 
 export const Components = () => {
-    // const navigate = useNavigate();
     const {control} = useForm();
-    const [step, setStep] = useState<number>(0);
 
-    const stepExample = [
-        Step1,
-        Step2,
-        Step3,
-    ]
     const {showModal, showAlert} = useModal();
-
-    const stepHandler = useCallback(() => {
-        setStep((prev) => prev + 1);
-        console.log("stepHanler", step)
-        /*if (step === stepContext.length - 1) {
-            navigate(ROUTES.SCENARIO, {
-                state: {
-                    type:type,
-                }
-            });
-            return;
-        }*/
-    }, [step]);
-
 
     const onClick = () => {
         alert("onClick")
@@ -48,14 +21,14 @@ export const Components = () => {
 
     const openModal = () => {
         showModal({
-            title: " ",
-            body: <StepByStep step={step} context={CreateStepContext(stepExample,stepHandler, {})} />,
+            title: "TITLE",
+            body: <div> body </div>,
             isLogo: false,
         })
     }
     return (
-        <div className="flex justify-center w-full p-5">
-            <div className="grid grid-cols-1 w-xl self-center space-y-5">
+        <div className="flex justify-center w-full ">
+            <div className="grid grid-cols-1 w-xl self-center space-y-5 overflow-y-auto h-screen">
                 <div className="flex flex-col gap-3 bg-gray-100 p-2 rounded-md">
                     <Label> Label </Label>
                 </div>
@@ -64,7 +37,8 @@ export const Components = () => {
                     <Label>Button</Label>
                     <Button onClick={onClick}>Button</Button>
                     <Button onClick={onClick} disabled>Button</Button>
-                    <Button onClick={onClick} variant={"outline"}>Button</Button>
+                    <Button onClick={onClick} hasCheck>Button </Button>
+                    <Button onClick={onClick} hasCheck action>Button </Button>
                 </div>
 
                 <div className="flex flex-col gap-3 bg-gray-100 p-2 rounded-md">
@@ -90,6 +64,15 @@ export const Components = () => {
                     <Label> checkBox</Label>
                     <Checkbox label={"lable"}/>
                     <Checkbox defaultChecked label={"lable"}/>
+                </div>
+
+                <div className="flex flex-col gap-3 bg-gray-100 p-2 rounded-md">
+                    <Label> progress bar </Label>
+                    {/* */}
+                    <div className={" left-0 flex h-1 w-full  bg-[#E6E1D6]  relative"}>
+                        <div className={`!sticky custom_bg h-1`}
+                             style={{width: `20%`}}/>
+                    </div>
                 </div>
 
                 <div className="flex flex-col gap-3 bg-gray-100 p-2 rounded-md">

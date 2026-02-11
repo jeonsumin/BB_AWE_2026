@@ -1,29 +1,5 @@
 @charset "utf-8";
 
-html,
-body {
-    box-sizing: border-box;
-    scroll-behavior: auto;
-    font-family: LG_EI_HEADLINE, sans-serif;
-}
-
-html {
-    overflow: hidden;
-}
-
-html, body {
-    font-synthesis: none;
-    -webkit-text-size-adjust: none; /* 사파리, 크롬 (iOS) */
-    -ms-text-size-adjust: none;     /* Internet Explorer */
-    -moz-text-size-adjust: none;    /* Firefox */
-    -o-text-size-adjust: none;      /* Opera */
-}
-div{
-    white-space: pre-line;
-    word-break: break-word;
-}
-
-
 @font-face {
     font-family: "LG_EI_HEADLINE";
     font-weight: 700;
@@ -54,3 +30,97 @@ div{
     url("fonts/LGEIHeadlineTTF-Regular.woff2") format("woff2"),
 }
 
+html,
+body {
+    box-sizing: border-box;
+    scroll-behavior: auto;
+    font-family: LG_EI_HEADLINE, sans-serif;
+}
+
+html {
+    overflow: hidden;
+}
+
+html, body {
+    font-synthesis: none;
+    -webkit-text-size-adjust: none; /* 사파리, 크롬 (iOS) */
+    -ms-text-size-adjust: none;     /* Internet Explorer */
+    -moz-text-size-adjust: none;    /* Firefox */
+    -o-text-size-adjust: none;      /* Opera */
+}
+div{
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.custom_button {
+    border-radius: calc(infinity * 1px);
+    color: white;
+    font-family: "LG_EI_HEADLINE";
+    font-weight: 700;
+    font-size: 20px;
+    width: 100%;
+    padding: 17px 30px;
+    background: linear-gradient(129deg, #FD312E 21.48%, #F914EB 61.91%, #B432F5 78.82%, #8227FF 94.99%);
+}
+
+.options {
+    position: relative;
+    width: 100%;
+    display: flex;
+    background: #FFFF;
+    justify-content: space-between;
+    border: 2px solid var(--button-border);
+    border-radius: 9999px;
+    color: #4A4946;
+    font-weight: 600;
+    letter-spacing: .2px;
+    cursor: pointer;
+    z-index: 2;
+    align-items: center;
+    text-align: start;
+    padding: 16px 24px;
+    line-height: 100%;
+}
+
+.options.action {
+    background: #FFF4F4 !important;
+    color: var(--primary);
+}
+
+.custom_bg {
+    max-width: var(--maxWidth);
+    position: fixed;
+    background: linear-gradient(129deg, #FD312E 21.48%, #F914EB 61.91%, #B432F5 78.82%, #8227FF 94.99%);
+}
+
+/* 외곽 그라데이션 테두리 (마스크로 2px 링만 보이도록) */
+.action::before {
+    content: "";
+    position: absolute;
+    inset: -2px; /* 테두리 두께 */
+    border-radius: inherit;
+    background: linear-gradient(
+            129deg,
+            #FD312E 21.48%,
+            #F914EB 61.91%,
+            #B432F5 78.82%,
+            #8227FF 94.99%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 2px;
+    transition: .2s ease;
+    color: var(--primary) !important;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none; /* IE */
+}
