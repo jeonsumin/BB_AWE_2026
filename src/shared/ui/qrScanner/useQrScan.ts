@@ -1,67 +1,50 @@
-import {useEffect, useRef, useState} from "react";
+import { useEffect, useRef, useState } from "react";
 import QrScanner from "qr-scanner";
-import {createScanner} from "shared/utils/utils";
-import {useModal} from "shared/config/ModalProvider";
-import {useLocation, useNavigate, useSearchParams} from "react-router-dom";
-import {useSelector} from "react-redux";
-import {appSelector} from "store/appSlice";
-import {ROUTES} from "shared/config/routes";
-import {currentTranslation} from "app/store/slice/lang-slice.ts";
-import {selectZone, updateZone} from "api/zone";
+import { createScanner } from "shared/utils/utils";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "shared/constance/routes";
 
 export const useQrScan = () => {
+	const navigate = useNavigate();
 
-    const t = useSelector(currentTranslation);
-    const modal = useModal();
-    const zone = useSelector(appSelector);
-    const navigate = useNavigate();
+	const [isScan, setIsScan] = useState(false);
 
-    const [searchParams, setSearchParams] = useSearchParams();
+	const videoRef = useRef<HTMLVideoElement>(null);
+	const scannerRef = useRef<QrScanner | null>(null);
 
+	useEffect(() => {
+		if (videoRef.current)
+			scannerRef.current = createScanner(videoRef.current, {
+				highlightScanRegion: false,
 
-    const [isScan, setIsScan] = useState(false);
+				onDecode: (result, scannr) => {
+					try {
+						const scanUrl = new URL(result.data);
+						const params = scanUrl.searchParams;
+						const movement = params.get("movement");
 
-    const videoRef = useRef<HTMLVideoElement>(null);
-    const scannerRef = useRef<QrScanner | null>(null);
+						// 스캐너 정지
+						scannerRef.current?.stop();
 
+						// 페이지 이동 (movement 파라미터에 따라)
+						if (movement) {
+							navigate({
+								pathname: ROUTES.DASHBOARD, // 또는 적절한 경로로 변경
+								search: `?movement=${movement}`,
+							});
+						}
+					} catch (error) {
+						console.error("QR 코드 파싱 에러:", error);
+					}
+				},
+			});
 
-    useEffect(() => {
+		scannerRef.current?.start();
 
-        if (videoRef.current)
-            scannerRef.current = createScanner(videoRef.current, {
-                highlightScanRegion: false,
-                onDecode: (result, scannr) => {
-                    const scanUrl = new URL(result.data);
-                    const params = scanUrl.searchParams;
-                    const movement = params.get('movement')
-                    navigate({
-                        pathname: ROUTES.THINQ,
-                        search: `?movement=${movement}`
-                    })
-                    // selectZone().then(res => {
-                    //     const zoneExists = res.data.filter((zone: any) => zone.ZONE === movement);
-                    //     scannerRef.current?.stop();
-                    //     if (zoneExists[0].IS_CLEAR === "Y") {
-                    //         modal.showAlert({
-                    //             message: t("00_Comm_010"),
-                    //         })
-                    //     }
-                    //     navigate({
-                    //         pathname: ROUTES.THINQ,
-                    //         search: `?movement=${movement}`
-                    //     })
-                    // })
+		return () => {
+			scannerRef.current?.stop();
+		};
+	}, []);
 
-                }
-            })
-
-        scannerRef.current?.start();
-
-
-        return () => {
-            scannerRef.current?.stop();
-        }
-    }, []);
-
-    return {videoRef, isScan}
-}
+	return { videoRef, isScan };
+};

@@ -1,26 +1,26 @@
-import {useDispatch} from "react-redux";
-import {useEffect} from "react";
-import {setMobileHeader} from "app/store/slice/layout-slice.ts";
+import { useDispatch } from "react-redux";
+import { useEffect } from "react";
+import { setMobileHeader } from "app/store/slice/layout-slice.ts";
 
 type Props = {
-    headerComponentName?: string;
-    routeName?: string;
-    hasFooter?: boolean;
-    hasHeader?: boolean;
-    referrer?: string;
-}
+	headerComponentName?: string;
+	routeName?: string;
+	hasFooter?: boolean;
+	hasHeader?: boolean;
+	referrer?: string;
+};
 export const useLayout = (props?: Props) => {
+	const dispatch: AppDispatch = useDispatch();
 
-    const dispatch: AppDispatch = useDispatch();
-
-    useEffect(() => {
-        dispatch(setMobileHeader({
-            headerComponentName: props?.headerComponentName,
-            routeName: props?.routeName,
-            hasFooter: props?.hasFooter,
-            hasHeader: props?.hasHeader,
-            referrer: props?.referrer,
-        }))
-    }, []);
-
-}
+	useEffect(() => {
+		dispatch(
+			setMobileHeader({
+				headerComponentName: props?.headerComponentName,
+				routeName: props?.routeName,
+				hasFooter: props?.hasFooter,
+				hasHeader: props?.hasHeader,
+				referrer: props?.referrer,
+			}),
+		);
+	}, [dispatch, props?.headerComponentName, props?.routeName, props?.hasFooter, props?.hasHeader, props?.referrer]);
+};
