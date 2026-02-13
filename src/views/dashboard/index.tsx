@@ -38,6 +38,7 @@ const Dashboard = () => {
 	}, [clearStatus, navigate]);
 
 	const zoneClick = (zoneName: keyof typeof clearStatus, route: string) => {
+		console.log(route);
 		if (!clearStatus[zoneName]) navigate(route);
 	};
 
