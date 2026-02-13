@@ -78,6 +78,11 @@ const Dashboard = () => {
 		if (allCleared) navigate(ROUTES.SUCCESS_INFO);
 	}, [clearStatus, navigate]);
 
+	const zoneClick = (zoneName: keyof typeof clearStatus, route: string) => {
+		console.log(route);
+		if (!clearStatus[zoneName]) navigate(route);
+	};
+
 	return (
 		<div>
 			<div className="pt-10 px-4 pb-10 bg-[#F0ECE4] flex flex-col gap-[24px]">
