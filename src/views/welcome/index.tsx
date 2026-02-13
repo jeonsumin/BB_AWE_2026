@@ -16,9 +16,9 @@ export const Welcome = () => {
 					<p>{t("01_main_002")}</p>
 					<p>{t("01_main_003")}</p>
 				</div>
-				<Link className="w-full px-5" to={ROUTES.CHECK_IN}>
+				{/* <Link className="w-full px-5" to={ROUTES.CHECK_IN}>
 					<Button className="w-full">{t("00_Comm_043")}</Button>
-				</Link>
+				</Link> */}
 			</div>
 		</div>
 	);

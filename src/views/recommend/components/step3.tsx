@@ -1,6 +1,7 @@
 import { currentTranslation } from "app/store/slice/lang-slice";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { IMAGES } from "shared/constance/images";
+
 import { Button } from "shared/ui";
 
 type StepProps = {
@@ -9,10 +10,16 @@ type StepProps = {
 
 export const Step3 = ({ onClick }: StepProps) => {
 	const t = useSelector(currentTranslation);
+	const [recommend, setRecommend] = useState<string>("3");
+
+	useEffect(() => {
+		//..선택값
+		setRecommend("4");
+	}, []);
 
 	return (
 		<div>
-			<img src={IMAGES.STEP3} alt="Step 3" />
+			<img src="/assets/images/step3.png" alt="Step 3" />
 			<div className="pt-10 px-4">
 				<div className="flex flex-col items-center gap-[24px]  mb-[40px]">
 					<div className="flex flex-col  gap-[4px]">
@@ -25,7 +32,7 @@ export const Step3 = ({ onClick }: StepProps) => {
 						</div>
 					</div>
 					<p className="text-center  leading-[150%] text-[#4A4946]">{t("join_202")}</p>
-					<img src={IMAGES.STEP3_MAP} alt="Step 3 Map" />
+					<img src={`/assets/images/step3_recommend_${recommend}.png`} alt="Step 3 Map" />
 					{/* 카피덱 */}
 					<div className="text-center  leading-[150%] text-[#4A4946]">
 						함께 머무는 거실과 나만의 공간이

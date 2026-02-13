@@ -49,14 +49,6 @@ body {
 	-o-text-size-adjust: none; /* Opera */
 }
 
-/* 언어별 폰트 설정 */
-body.lang-kr {
-	font-family: LG_EI_HEADLINE, sans-serif;
-}
-
-body.lang-cn {
-	font-family: LG_EI_HEADLINE, sans-serif;
-}
 div {
 	white-space: pre-line;
 	word-break: break-word;

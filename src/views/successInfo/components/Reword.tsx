@@ -1,24 +1,17 @@
 import { currentTranslation } from "app/store/slice/lang-slice";
 import { useState, useRef, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "shared/constance/routes";
-import { useLayout } from "shared/hook";
+import { useModal } from "shared/hook";
 import { Button } from "shared/ui";
 import { cookie } from "shared/utils/cookies";
 
 const Reword = () => {
 	const t = useSelector(currentTranslation);
-	const navigate = useNavigate();
+	const { modalClose } = useModal();
 	const [isCode, setIsCode] = useState<Boolean>(false);
 	const [code, setCode] = useState<string[]>([]);
 	const [isValidation, setIsValidation] = useState<Boolean>(false);
 	const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
-
-	useLayout({
-		hasFooter: false,
-		routeName: t("result_003"),
-	});
 
 	const initCode = async () => {
 		//....api
@@ -30,7 +23,9 @@ const Reword = () => {
 
 		//맞을때
 		cookie.set("reword", true);
-		navigate(ROUTES.SUCCESS_INFO);
+		alert("인증 성공");
+		window.dispatchEvent(new CustomEvent("reword-complete"));
+		modalClose();
 	};
 
 	const inputChange = (index: number, value: string) => {
@@ -79,7 +74,7 @@ const Reword = () => {
 	}, [code, isValidation]);
 
 	return (
-		<div className="bg-[#F0ECE4] min-h-[calc(100dvh-50px)] pb-[40px] relative">
+		<div className="bg-[#F0ECE4] min-h-full pb-[40px] relative">
 			<div className="pt-10 px-4">
 				<div className="flex flex-col items-center gap-[16px]">
 					<p className="text-center font-semibold leading-[130%] text-[20px] text-[#000000]">

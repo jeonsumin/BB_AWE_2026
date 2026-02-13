@@ -10,16 +10,16 @@ type Props = {
 
 export const Modal = ({ title, isLogo, body, closeModal }: Props) => (
 	<>
-		<div className={"fixed left-0 top-0 h-screen w-full bg-white z-[99999]"}>
+		<div className={"fixed left-0 top-0 h-screen w-full bg-white z-[99999] flex flex-col"}>
 			<div
-				className={`modal_header ${isLogo ? "logo" : ""} flex items-center justify-center px-[16px] py-[22px]`}
+				className={`modal_header ${isLogo ? "logo" : ""} flex items-center justify-center px-[16px] py-[17px] flex-shrink-0`}
 			>
-				<h1 className="text-foreground text-xl font-bold">{title}</h1>
+				<h1 className="text-foreground text-[16px] font-extrabold">{title}</h1>
 				<button className="absolute right-[16px]" onClick={closeModal} aria-label="닫기">
-					<X size={24} className="text-[var(--bk)]" />
+					<X size={16} className="text-[var(--bk)]" />
 				</button>
 			</div>
-			<div className="scrollbar">{body}</div>
+			<div className="scrollbar overflow-y-auto flex-1">{body}</div>
 		</div>
 	</>
 );
