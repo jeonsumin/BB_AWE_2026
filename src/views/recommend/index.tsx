@@ -4,9 +4,9 @@ import { ROUTES } from "shared/constance/routes";
 import { useLayout } from "shared/hook";
 import { StepByStep } from "shared/ui/step-by-step";
 import { CreateStepContext } from "shared/ui/step-context";
-import { Step1 } from "./components/step1";
-import { Step2 } from "./components/step2";
-import { Step3 } from "./components/step3";
+import { Step1 } from "./components/Step1";
+import { Step2 } from "./components/Step2";
+import { Step3 } from "./components/Step3";
 
 const Survey = () => {
 	const navigate = useNavigate();

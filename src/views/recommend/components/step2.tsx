@@ -1,7 +1,6 @@
 import { currentTranslation } from "app/store/slice/lang-slice";
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import { IMAGES } from "shared/constance/images";
 import { Button } from "shared/ui";
 
 type StepProps = {
@@ -61,7 +60,7 @@ export const Step2 = ({ onClick }: StepProps) => {
 
 	return (
 		<div>
-			<img src={IMAGES.STEP2} alt="Step 2" />
+			<img src="/assets/images/step2.png" alt="Step 2" />
 			<div className="pt-10 px-4 ">
 				<div className="flex flex-col  items-center gap-[4px]">
 					<p className="text-center text-[#4A4946] text-base font-normal leading-[150%] tracking-[-0.32px]">
