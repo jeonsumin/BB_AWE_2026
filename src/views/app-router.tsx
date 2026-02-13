@@ -8,9 +8,9 @@ import { ROUTES } from "shared/constance/routes.ts";
 import { Promotion } from "views/promotion";
 import { CheckIn } from "views/check-in";
 import { PageLayout } from "app/layout";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { fetchTranslations } from "app/store/slice/lang-slice";
+import { fetchTranslations, currentLang } from "app/store/slice/lang-slice";
 import Survey from "./recommend";
 import Dashboard from "./dashboard";
 import Attraction from "./attraction";
@@ -25,10 +25,16 @@ import Reword from "./reword";
 
 export const AppRouter = () => {
 	const dispatch: AppDispatch = useDispatch();
+	const lang = useSelector(currentLang);
 
 	useEffect(() => {
 		dispatch(fetchTranslations());
 	}, []);
+
+	// 언어별 클래스
+	useEffect(() => {
+		document.body.className = `lang-${lang.toLowerCase()}`;
+	}, [lang]);
 
 	return (
 		<BrowserRouter>
