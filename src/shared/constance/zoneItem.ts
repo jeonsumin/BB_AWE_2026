@@ -7,12 +7,6 @@ export type TypeZone = {
 
 export const getZones = (t: (key: string) => string): TypeZone[] => [
 	{
-		id: "0",
-		src: "/assets/images/dashboard_id_0.png",
-		title: "",
-		description: "",
-	},
-	{
 		id: "1",
 		src: "/assets/images/dashboard_id_1.png",
 		title: "공간 중문 제목",
