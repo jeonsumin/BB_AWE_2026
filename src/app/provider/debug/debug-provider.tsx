@@ -1,11 +1,11 @@
-import {useEffect, useState} from "react";
-import { debugStore } from "./debug-store";
-import DebugPanel from "./debug-panel.tsx";
+import {useEffect, useState} from 'react';
+import {debugStore} from './debug-store';
+import DebugPanel from './debug-panel';
 
 let initialized = false;
 
-export default function DebugProvider({ children }:any) {
-    const [logs, setLogs] = useState([]);
+export default function DebugProvider({children}: any) {
+    const [logs, setLogs] = useState<any[]>([]);
 
     useEffect(() => {
         if (initialized) return;
@@ -15,10 +15,12 @@ export default function DebugProvider({ children }:any) {
 
         const types = ['log', 'warn', 'error'];
 
-        types.forEach((type) => {
+        types.forEach((type: any) => {
+            // @ts-ignore
             const original = console[type];
 
-            console[type] = (...args:any[]) => {
+            // @ts-ignore
+            console[type] = (...args: any[]) => {
                 debugStore.addLog({
                     type,
                     message: args,
@@ -29,25 +31,48 @@ export default function DebugProvider({ children }:any) {
             };
         });
 
-        // ✅ 글로벌 에러
+        // 글로벌 에러
         window.addEventListener('error', (e) => {
-            debugStore.addLog({
-                type: 'error',
-                message: [e.message],
-                time: new Date().toLocaleTimeString(),
+            debugStore.addError({
+                message: e.message,
+                stack: e.error?.stack,
             });
         });
 
-        window.addEventListener('unhandledrejection', (e) => {
-            debugStore.addLog({
-                type: 'error',
-                message: ['Unhandled Promise', e.reason],
-                time: new Date().toLocaleTimeString(),
+        window.addEventListener('unhandledrejection', (e: any) => {
+            debugStore.addError({
+                message: 'Unhandled Promise',
+                stack: e.reason?.stack,
             });
         });
 
-        // ✅ 네트워크 인터셉트
-        // setupNetworkInterceptor(debugStore);
+        // fetch intercept
+        const originalFetch = window.fetch;
+
+        window.fetch = async (...args) => {
+            const start = performance.now();
+
+            try {
+                const res = await originalFetch(...args);
+
+                if (!res.ok) {
+                    debugStore.addNetwork({
+                        url: args[0],
+                        status: res.status,
+                        duration: Math.round(performance.now() - start),
+                    });
+                }
+
+                return res;
+            } catch (err: any) {
+                debugStore.addNetwork({
+                    url: args[0],
+                    error: err.message,
+                });
+
+                throw err;
+            }
+        };
     }, []);
 
     const isDebug =
@@ -57,7 +82,13 @@ export default function DebugProvider({ children }:any) {
     return (
         <>
             {children}
-            {isDebug && <DebugPanel logs={logs} onClear={() => debugStore.clear()} />}
+            {isDebug && (
+                <DebugPanel
+                    logs={logs}
+                    onClear={() => debugStore.clear()}
+                    onReport={() => debugStore.sendBugReport()}
+                />
+            )}
         </>
     );
 }

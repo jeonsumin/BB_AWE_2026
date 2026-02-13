@@ -5,7 +5,6 @@ import {createRoot} from 'react-dom/client'
 import 'shared/style/index.css'
 import "shared/style/commons.css"
 import DebugProvider from "app/provider/debug/debug-provider.tsx";
-import DebugFloatingView from "./provider/debug/debug-floting-view.tsx";
 
 createRoot(document.getElementById('root')!).render(
     <DebugProvider>

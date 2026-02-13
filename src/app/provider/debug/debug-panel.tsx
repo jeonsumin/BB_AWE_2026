@@ -1,6 +1,7 @@
-import {useState} from 'react';
 
-export default function DebugPanel({logs, onClear}: any) {
+import { useState } from 'react';
+
+export default function DebugPanel({ logs, onClear, onReport }: any) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -44,10 +45,18 @@ export default function DebugPanel({logs, onClear}: any) {
                         fontSize: 12,
                     }}
                 >
-                    <button onClick={onClear}>Clear</button>
+                    <div style={{ display: 'flex', gap: 8 }}>
+                        <button onClick={onClear}>Clear</button>
+                        <button
+                            onClick={onReport}
+                            style={{ background: '#ffa502', color: '#000', fontWeight: 'bold' }}
+                        >
+                            🚨 버그 신고 보내기
+                        </button>
+                    </div>
 
                     {logs.map((log: any, i: number) => (
-                        <div key={i} style={{marginTop: 8}}>
+                        <div key={i} style={{ marginTop: 8 }}>
                             <b>[{log.type}]</b> {log.time}
                             <pre>{JSON.stringify(log.message, null, 2)}</pre>
                         </div>
