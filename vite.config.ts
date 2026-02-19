@@ -9,6 +9,7 @@ const srcPath = (...paths: string[]) => path.resolve(__dirname, 'src', ...paths)
 export default defineConfig({
         server: {
             port: 3000,
+            allowedHosts: true,
         },
         plugins: [react(), tailwindcss()],
         resolve: {

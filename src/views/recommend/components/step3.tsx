@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 import { Button } from "shared/ui";
+import {appStateSelector} from "app/store/slice/app-slice.ts";
 
 type StepProps = {
 	onClick: () => void;
@@ -11,10 +12,13 @@ type StepProps = {
 export const Step3 = ({ onClick }: StepProps) => {
 	const t = useSelector(currentTranslation);
 	const [recommend, setRecommend] = useState<string>("3");
+	const result = useSelector(appStateSelector);
 
 	useEffect(() => {
 		//..선택값
 		setRecommend("4");
+
+		console.log('result ::: ', result)
 	}, []);
 
 	return (

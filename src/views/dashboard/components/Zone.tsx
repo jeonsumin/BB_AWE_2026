@@ -24,7 +24,7 @@ const Zone = ({id, isClear = false, recommend = false, content = true}: zoneProp
         showModal({
             title: zoneItem?.description || "",
             body: <ZoneDetail zoneId={id}/>,
-            isLogo: false,
+            isLogo: false
         });
     };
 

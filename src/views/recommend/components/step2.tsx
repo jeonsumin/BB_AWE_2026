@@ -1,95 +1,146 @@
-import { currentTranslation } from "app/store/slice/lang-slice";
-import { useState } from "react";
-import { useSelector } from "react-redux";
-import { Button } from "shared/ui";
+import {setState} from "app/store/slice/app-slice";
+import {currentTranslation} from "app/store/slice/lang-slice";
+import {useState} from "react";
+import {useDispatch, useSelector} from "react-redux";
+import {Button} from "shared/ui";
 
 type StepProps = {
-	onClick: () => void;
+    onClick: (value: string) => void;
 };
 
-export const Step2 = ({ onClick }: StepProps) => {
-	const t = useSelector(currentTranslation);
-	const [selectedItems, setSelectedItems] = useState<string[]>([]);
+export const Step2 = ({onClick}: StepProps) => {
+    const t = useSelector(currentTranslation);
+    const [selectedItems, setSelectedItems] = useState<string[]>([]);
+    const dispatch = useDispatch<AppDispatch>();
 
-	const checkedItem = [
-		{
-			value: "00",
-			label: t("join_103"),
-		},
-		{
-			value: "01",
-			label: t("join_104"),
-		},
-		{
-			value: "02",
-			label: t("join_105"),
-		},
-		{
-			value: "03",
-			label: t("join_106"),
-		},
-		{
-			value: "04",
-			label: t("join_107"),
-		},
-		{
-			value: "05",
-			label: t("join_108"),
-		},
-		{
-			value: "06",
-			label: t("join_109"),
-		},
-	];
+    const checkedItem = [
+        {
+            value: "KC_1",
+            label: t("join_103"), // 냉장고
+        },
+        {
+            value: "KC_2",
+            label: t("join_104"), // 식세기
+        },
+        {
+            value: "LD_1",
+            label: t("join_105"), // 세탁기
+        },
+        {
+            value: "LV_2",
+            label: t("join_106"), // 모니터
+        },
+        {
+            value: "LV_1",
+            label: t("join_107"), //공청기
+        },
+        {
+            value: "LD_2",
+            label: t("join_108"), // 스타일러
+        },
+        {
+            value: "AI",
+            label: t("join_109"),
+        },
+    ];
 
-	const itemClick = (value: string) => {
-		setSelectedItems((prev) => {
-			if (prev.includes(value)) {
-				return prev.filter((item) => item !== value);
-			} else {
-				if (prev.length < 3) {
-					return [...prev, value];
-				}
-				return prev;
-			}
-		});
-	};
+    const itemClick = (value: string) => {
+        setSelectedItems((prev) => {
+            if (prev.includes(value)) {
+                return prev.filter((item) => item !== value);
+            } else {
+                if (prev.length < 3) {
+                    return [...prev, value];
+                }
+                return prev;
+            }
+        });
+    };
 
-	const isSelected = (value: string) => selectedItems.includes(value);
-	const isComplete = selectedItems.length === 3;
+    const isSelected = (value: string) => selectedItems.includes(value);
+    const isComplete = selectedItems.length === 3;
 
-	return (
-		<div>
-			<img src="/assets/images/step2.png" alt="Step 2" />
-			<div className="pt-10 px-4 ">
-				<div className="flex flex-col  items-center gap-[4px]">
-					<p className="text-center text-[#4A4946] text-base font-normal leading-[150%] tracking-[-0.32px]">
-						{t("join_101")}
-					</p>
-					<p className="text-center text-[#262626] text-sm font-semibold leading-[150%] tracking-[-0.28px]">
-						{t("join_102")}
-					</p>
-				</div>
 
-				<div className="pt-[24px] pb-[24px] flex flex-col gap-[6px]">
-					{checkedItem.map((item) => (
-						<Button
-							key={item.value}
-							hasCheck
-							action={isSelected(item.value)}
-							onClick={() => itemClick(item.value)}
-							className="text-[16px]"
-						>
-							{item.label}
-						</Button>
-					))}
-				</div>
-				<div>
-					<Button onClick={!isComplete ? () => {} : onClick} className="w-full" disabled={!isComplete}>
-						{t("comm_002")}
-					</Button>
-				</div>
-			</div>
-		</div>
-	);
+    const getResult = (selectedValues: any) => {
+        // 1. 그룹 추출
+        const groups = selectedValues.map((val: any) => {
+            if (val === "AI") return "AI";
+            return val.split("_")[0]; // KC_1 → KC
+        });
+
+        // 2. 개수 세기
+        const countMap: any = {};
+        groups.forEach((g: any) => {
+            countMap[g] = (countMap[g] || 0) + 1;
+        });
+
+        const counts: any = Object.values(countMap);
+        const max = Math.max(...counts);
+
+        // 3. 가장 많은 그룹 찾기
+        const topGroups = Object.keys(countMap).filter(
+            (key) => countMap[key] === max
+        );
+
+        // 4. 동률 처리
+        if (topGroups.length === 1) {
+            console.log(topGroups)
+            return topGroups[0];
+        }
+
+        // 1:1:1 같은 동률일 경우
+        if (topGroups.includes("AI")) {
+            return "AI";
+        }
+
+        return "FM";
+    };
+    const onSubmit = () => {
+        if (!isComplete) return;
+
+        const res = getResult(selectedItems);
+
+        dispatch(setState({"recommed": res}))
+        onClick(res);
+
+    }
+
+    return (
+        <div>
+            <img src="/assets/images/step2.png" alt="Step 2"/>
+            <div className="pt-10 px-4 ">
+                <div className="flex flex-col  items-center gap-[4px]">
+                    <p className="text-center text-[#4A4946] text-base font-normal leading-[150%] tracking-[-0.32px]">
+                        {t("join_101")}
+                    </p>
+                    <p className="text-center text-[#262626] text-sm font-semibold leading-[150%] tracking-[-0.28px]">
+                        {t("join_102")}
+                    </p>
+                </div>
+
+                <div className="pt-[24px] pb-[24px] flex flex-col gap-[6px]">
+                    {checkedItem.map((item) => (
+                        <Button
+                            key={item.value}
+                            hasCheck
+                            action={isSelected(item.value)}
+                            onClick={() => itemClick(item.value)}
+                            className="text-[16px]"
+                        >
+                            {item.label}
+                        </Button>
+                    ))}
+                </div>
+                <div>
+                    <Button
+                        onClick={onSubmit}
+                        className="w-full"
+                        disabled={!isComplete}
+                    >
+                        {t("comm_002")}
+                    </Button>
+                </div>
+            </div>
+        </div>
+    );
 };

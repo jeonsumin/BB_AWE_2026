@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import QrScanner from "qr-scanner";
-import { createScanner } from "shared/utils/utils";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "shared/constance/routes";
+import { ROUTES } from "shared/constance/routes.ts";
+import {createScanner} from "./qr.data.ts";
 
 export const useQrScan = () => {
 	const navigate = useNavigate();
-
-	const [isScan, setIsScan] = useState(false);
 
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const scannerRef = useRef<QrScanner | null>(null);
@@ -17,11 +15,11 @@ export const useQrScan = () => {
 			scannerRef.current = createScanner(videoRef.current, {
 				highlightScanRegion: false,
 
-				onDecode: (result, scannr) => {
+				onDecode: (result, _) => {
 					try {
 						const scanUrl = new URL(result.data);
 						const params = scanUrl.searchParams;
-						const movement = params.get("movement");
+						const movement = params.get("type");
 
 						// 스캐너 정지
 						scannerRef.current?.stop();
@@ -29,8 +27,8 @@ export const useQrScan = () => {
 						// 페이지 이동 (movement 파라미터에 따라)
 						if (movement) {
 							navigate({
-								pathname: ROUTES.DASHBOARD, // 또는 적절한 경로로 변경
-								search: `?movement=${movement}`,
+								pathname: ROUTES.AWE, // 또는 적절한 경로로 변경
+								search: `?type=${movement}`,
 							});
 						}
 					} catch (error) {
@@ -46,5 +44,5 @@ export const useQrScan = () => {
 		};
 	}, []);
 
-	return { videoRef, isScan };
+	return { videoRef };
 };

@@ -2,9 +2,10 @@ import { currentTranslation } from "app/store/slice/lang-slice";
 import { useSelector } from "react-redux";
 
 import { ZONE_CONFIGS, ZoneConfigType } from "shared/constance/zoneConfig";
-import { useModal } from "shared/hook";
 import { Button } from "shared/ui";
-import { qrSave } from "shared/utils/qrSave";
+import {useNavigate} from "react-router-dom";
+import { ROUTES } from "shared/constance/routes";
+import {useModal} from "shared/hook";
 
 type ZoneDetailProps = {
 	zoneId: string;
@@ -12,19 +13,25 @@ type ZoneDetailProps = {
 
 const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 	const { modalClose } = useModal();
+	const navigate = useNavigate();
 	const t = useSelector(currentTranslation);
+
 
 	const config: ZoneConfigType | undefined = ZONE_CONFIGS[zoneId];
 
 	const qrScan = () => {
-		if (config.qrKey) {
-			qrSave(config.qrKey, true);
-			modalClose();
-		}
+		// if (config.qrKey) {
+		// 	qr(config.qrKey, true);
+		// 	modalClose();
+		// }
+		modalClose();
+		navigate({
+			pathname: ROUTES.QR_SCAN,
+		});
 	};
 
 	return (
-		<div className="bg-[#F0ECE4] min-h-full pb-[40px]">
+		<div className="bg-[#F0ECE4] min-h-[100dvh] pb-[100px]">
 			<img src={config.headerImage} alt={t(config.titleKey)} className="w-full" />
 			<div className="pt-10 px-4">
 				<div className="flex flex-col items-center gap-[24px]">

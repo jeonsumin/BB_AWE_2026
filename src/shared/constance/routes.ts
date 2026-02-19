@@ -8,5 +8,6 @@ export const ROUTES = {
 	SURVEY: "/survey",
 	DASHBOARD: "/dashboard",
 	SUCCESS_INFO: "/successInfo",
+	QR_SCAN: "/qr",
 	REWORD: "/reword",
 };

@@ -29,16 +29,6 @@ const Dashboard = () => {
     });
 
     useEffect(() => {
-        setClearStatus({
-            conducting: true,
-            lgFitMax: true,
-            orchestrating: false,
-            curating: true,
-            accompanying: true,
-        });
-    }, []);
-
-    useEffect(() => {
         const qrScanned = (event: Event) => {
             const customEvent = event as CustomEvent<{ key: string; value: boolean }>;
             const {key} = customEvent.detail;

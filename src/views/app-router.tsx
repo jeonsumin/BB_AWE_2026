@@ -1,4 +1,4 @@
-import { BrowserView, MobileView, TabletView } from "react-device-detect";
+ import { BrowserView, MobileView, TabletView } from "react-device-detect";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ModalProvider } from "app/provider";
 import { Components } from "views/demo";
@@ -13,6 +13,7 @@ import { fetchTranslations } from "app/store/slice/lang-slice";
 import Survey from "./recommend";
 import Dashboard from "./dashboard";
 import SuccessInfo from "./successInfo";
+ import { QrScan } from "./qr-scanner";
 
 export const AppRouter = () => {
 	const dispatch: AppDispatch = useDispatch();
@@ -50,6 +51,7 @@ export const AppRouter = () => {
 							<Route path={ROUTES.SURVEY} element={<Survey />} />
 							<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 							<Route path={ROUTES.SUCCESS_INFO} element={<SuccessInfo />} />
+							<Route path={ROUTES.QR_SCAN} element={<QrScan/>} />
 
 							<Route path={"/"} element={<ProtectedRouter />}></Route>
 						</Route>
