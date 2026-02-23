@@ -4,7 +4,7 @@ import { ModalProvider } from "app/provider";
 import { Components } from "views/demo";
 import { ProtectedRouter } from "views/commons/protected-router.tsx";
 import { Welcome } from "views/welcome";
-import { ROUTES } from "shared/constance/routes.ts";
+import { ROUTES } from "shared/config/routes.ts";
 import { Promotion } from "views/promotion";
 import { PageLayout } from "app/layout";
 import { useDispatch } from "react-redux";
@@ -24,6 +24,7 @@ export const AppRouter = () => {
 
 	return (
 		<BrowserRouter>
+			<ProtectedRouter />
 			<ModalProvider>
 				{/* 데스트 탑 */}
 				<BrowserView>
@@ -48,14 +49,12 @@ export const AppRouter = () => {
 						<Route path="/components" element={<Components />}></Route>
 						<Route index path={ROUTES.WELCOME} element={<Welcome />} />
 						<Route element={<PageLayout />}>
-							<Route path={ROUTES.SURVEY} element={<Survey />} />
+							<Route path={ROUTES.RECOMMEND} element={<Survey />} />
 							<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 							<Route path={ROUTES.SUCCESS_INFO} element={<SuccessInfo />} />
 							<Route path={ROUTES.QR_SCAN} element={<QrScan/>} />
-
-							<Route path={"/"} element={<ProtectedRouter />}></Route>
 						</Route>
-						<Route path="*" element={<Navigate to="/" />} />
+						<Route path="*" element={<Navigate to={ROUTES.WELCOME} />} />
 					</Routes>
 				</MobileView>
 			</ModalProvider>

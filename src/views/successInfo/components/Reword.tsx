@@ -80,7 +80,7 @@ const Reword = () => {
 					<p className="text-center font-semibold leading-[130%] text-[20px] text-[#000000]">
 						{t("result_101")}
 					</p>
-					<p className="text-center  leading-[150%] text-[#4A4946]">{t("result_102")}</p>
+					<p className="text-center  text-lg-gray-2">{t("result_102")}</p>
 				</div>
 				<div className="mt-[24px] flex justify-center gap-[8px]">
 					{[0, 1, 2, 3].map((index) => (

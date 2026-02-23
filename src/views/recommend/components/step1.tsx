@@ -14,11 +14,11 @@ export const Step1 = ({ onClick }: StepProps) => {
 			<img src="/assets/images/step1.png" alt="Step 1" />
 			<div className="pt-10 px-4">
 				<div className="flex flex-col items-center gap-[24px] mb-[66px]">
-					<div className="text-center font-semibold leading-[130%] text-[20px] text-[#000000]">
+					<div className="text-center font-semibold">
 						{t("join_001")}
 					</div>
-					<p className="text-center leading-[150%] text-[#4A4946]">{t("join_002")}</p>
-					<p className="text-center leading-[150%] text-[#4A4946]">{t("join_003")}</p>
+					<p className="text-center">{t("join_002")}</p>
+					<p className="text-center">{t("join_003")}</p>
 				</div>
 				<div>
 					<Button onClick={onClick} className="w-full">

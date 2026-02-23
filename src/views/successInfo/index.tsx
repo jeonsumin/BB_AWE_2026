@@ -57,7 +57,7 @@ const SuccessInfo = () => {
 					<p className="text-center font-semibold leading-[130%] text-[20px] text-[#000000]">
 						{t("result_001")}
 					</p>
-					<p className="text-center  leading-[150%] text-[#4A4946]">{t("result_002")}</p>
+					<p className="text-center  text-lg-gray-2">{t("result_002")}</p>
 				</div>
 				<div className="mt-[24px]">
 					<img src="/assets/images/success_info_map.png" alt="SUCCESS_INFO_MAP" />

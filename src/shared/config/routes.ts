@@ -5,7 +5,7 @@ export const ROUTES = {
 	AWE: "/awe",
 
 	//taeyu
-	SURVEY: "/survey",
+	RECOMMEND: "/recommend",
 	DASHBOARD: "/dashboard",
 	SUCCESS_INFO: "/successInfo",
 	QR_SCAN: "/qr",

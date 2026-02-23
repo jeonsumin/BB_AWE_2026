@@ -110,10 +110,10 @@ export const Step2 = ({onClick}: StepProps) => {
             <img src="/assets/images/step2.png" alt="Step 2"/>
             <div className="pt-10 px-4 ">
                 <div className="flex flex-col  items-center gap-[4px]">
-                    <p className="text-center text-[#4A4946] text-base font-normal leading-[150%] tracking-[-0.32px]">
+                    <p className="text-center text-lg-gray-2 text-base font-normal tracking-[-0.32px]">
                         {t("join_101")}
                     </p>
-                    <p className="text-center text-[#262626] text-sm font-semibold leading-[150%] tracking-[-0.28px]">
+                    <p className="text-center text-[#262626] text-sm font-semibold tracking-[-0.28px]">
                         {t("join_102")}
                     </p>
                 </div>

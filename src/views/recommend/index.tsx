@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "shared/constance/routes";
+import { ROUTES } from "shared/config/routes";
 import { useLayout } from "shared/hook";
 import { StepByStep } from "shared/ui/step-by-step";
 import { CreateStepContext } from "shared/ui/step-context";

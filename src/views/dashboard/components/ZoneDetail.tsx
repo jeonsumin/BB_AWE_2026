@@ -1,10 +1,10 @@
 import { currentTranslation } from "app/store/slice/lang-slice";
 import { useSelector } from "react-redux";
 
-import { ZONE_CONFIGS, ZoneConfigType } from "shared/constance/zoneConfig";
+import { ZONE_CONFIGS, ZoneConfigType } from "../model/zoneConfig.ts";
 import { Button } from "shared/ui";
 import {useNavigate} from "react-router-dom";
-import { ROUTES } from "shared/constance/routes";
+import { ROUTES } from "shared/config/routes";
 import {useModal} from "shared/hook";
 
 type ZoneDetailProps = {
@@ -36,7 +36,7 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 			<div className="pt-10 px-4">
 				<div className="flex flex-col items-center gap-[24px]">
 					<img src="/assets/images/furon.png" alt="Logo Furon" />
-					<p className="text-center leading-[150%] text-[#4A4946]">{t(config.descriptionKey)}</p>
+					<p className="text-center text-lg-gray-2">{t(config.descriptionKey)}</p>
 				</div>
 
 				{config.hasStampSection && (
@@ -56,7 +56,7 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 												{t(method.labelKey)}
 											</div>
 										)}
-										<p className="text-center leading-[150%] text-[#4A4946] px-4">
+										<p className="text-center text-lg-gray-2 px-4">
 											{t(method.descriptionKey)}
 										</p>
 

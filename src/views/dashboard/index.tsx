@@ -2,76 +2,33 @@ import {currentTranslation} from "app/store/slice/lang-slice";
 import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {useNavigate} from "react-router-dom";
-import {ROUTES} from "shared/constance/routes";
-import {useLayout} from "shared/hook";
+import {ROUTES} from "shared/config/routes";
 import Zone from "./components/Zone";
-
-type ZoneItem = {
-    id: string;
-    isClear?: boolean;
-    recommend?: boolean;
-};
 
 const Dashboard = () => {
     const t = useSelector(currentTranslation);
     const navigate = useNavigate();
-    const [clearStatus, setClearStatus] = useState({
-        conducting: false,
-        lgFitMax: false,
-        orchestrating: false,
-        curating: false,
-        accompanying: false,
-    });
-    const [zoneItems, setZoneItems] = useState<ZoneItem[]>([]);
-
-    useLayout({
-        hasFooter: false,
-    });
+    const [zoneItems, setClearStatus] = useState([
+            {id: "3", isClear: true, recommend: false},
+            {id: "4", isClear: false, recommend: false},
+            {id: "5", isClear: false, recommend: false},
+            {id: "6", isClear: false, recommend: false},
+            {id: "7", isClear: false, recommend: false}
+        ]
+    );
 
     useEffect(() => {
-        const qrScanned = (event: Event) => {
-            const customEvent = event as CustomEvent<{ key: string; value: boolean }>;
-            const {key} = customEvent.detail;
-
-            setClearStatus((prev) => ({
-                ...prev,
-                [key]: true,
-            }));
-        };
-
-        window.addEventListener("qr-scanned", qrScanned);
-
-        return () => {
-            window.removeEventListener("qr-scanned", qrScanned);
-        };
-    }, []);
-
-    useEffect(() => {
-        const fetchZones = async () => {
-            const apiRes: ZoneItem[] = [
-                {id: "3", isClear: clearStatus.conducting},
-                {id: "4", isClear: clearStatus.lgFitMax},
-                {id: "5", isClear: clearStatus.orchestrating},
-                {id: "6", isClear: clearStatus.curating, recommend: true},
-                {id: "7", isClear: clearStatus.accompanying},
-            ];
-
-            setZoneItems(apiRes);
-        };
-
-        fetchZones();
-    }, [clearStatus]);
-
-    useEffect(() => {
-        const allCleared = Object.values(clearStatus).every((status) => status);
+        const allCleared = Object.values(zoneItems).every((status) => status.isClear);
         if (allCleared) navigate(ROUTES.SUCCESS_INFO);
-    }, [clearStatus, navigate]);
+    }, [navigate]);
+
+
 
     return (
         <div>
-            <div className="pt-10 px-4 pb-10 bg-[#F0ECE4] flex flex-col gap-[24px]">
-                <div className="text-center  leading-[150%] text-[#4A4946]">{t("dashboard_001")}</div>
-                <div className="text-center font-semibold leading-[130%] text-[20px] text-[#000000]">
+            <div className="pt-10 px-4 pb-10 bg-lg-gray-6 flex flex-col gap-[24px]">
+                <div className="text-center  text-lg-gray-2">{t("dashboard_001")}</div>
+                <div className="text-center font-semibold text-xl text-foreground">
                     {t("dashboard_002")}
                 </div>
                 <img src='/assets/images/dashboard_id_0.png' alt='dashboard_id_0.png'/>
@@ -81,8 +38,8 @@ const Dashboard = () => {
                     <Zone id="2"/>
                 </div>
             </div>
-            <div className="pt-[32px] px-4 pb-[80px] bg-[#ffffff] flex flex-col gap-[24px]">
-                <div className="text-center font-semibold leading-[130%] text-[20px] text-[#000000]">
+            <div className="pt-[32px] px-4 pb-[80px] flex flex-col gap-[24px]">
+                <div className="text-center font-semibold text-xl text-foreground">
                     {t("dashboard_003")}
                 </div>
                 <div className="flex flex-col gap-[16px]">

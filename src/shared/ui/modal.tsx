@@ -12,7 +12,7 @@ export const Modal = ({ title, isLogo, body, closeModal }: Props) => (
 	<>
 		<div className={"fixed left-0 top-0 h-screen w-full bg-white z-[99999] flex flex-col"}>
 			<div
-				className={`modal_header ${isLogo ? "logo" : ""} flex items-center justify-center px-[16px] py-[17px] flex-shrink-0`}
+				className={`modal_header ${isLogo ? "logo" : ""} flex items-center justify-center px-[16px] h-[50px]`}
 			>
 				<h1 className="text-foreground text-[16px] font-extrabold">{title}</h1>
 				<button className="absolute right-[16px]" onClick={closeModal} aria-label="닫기">
