@@ -35,7 +35,7 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 			<img src={config.headerImage} alt={t(config.titleKey)} className="w-full" />
 			<div className="pt-10 px-4">
 				<div className="flex flex-col items-center gap-[24px]">
-					<img src="/assets/images/furon.png" alt="Logo Furon" />
+					<img src="/assets/images/logo_furon_4.gif" alt="Logo Furon" width={100}/>
 					<p className="text-center text-lg-gray-2">{t(config.descriptionKey)}</p>
 				</div>
 

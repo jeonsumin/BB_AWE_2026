@@ -3,6 +3,7 @@ import {currentTranslation} from "app/store/slice/lang-slice";
 import {useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {Button} from "shared/ui";
+import {convertLabel} from "views/recommend/model/recommend.ts";
 
 type StepProps = {
     onClick: (value: string) => void;
@@ -100,7 +101,14 @@ export const Step2 = ({onClick}: StepProps) => {
 
         const res = getResult(selectedItems);
 
-        dispatch(setState({"recommed": res}))
+        dispatch(setState({"recommend": res}))
+        const survey = checkedItem.filter(f => selectedItems.includes(f.value))
+        const param = {
+            survey,
+            result: convertLabel[res]
+        }
+        console.log(param);
+
         onClick(res);
 
     }

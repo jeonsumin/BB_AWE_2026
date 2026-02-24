@@ -1,4 +1,5 @@
 import axios, {AxiosInstance, AxiosRequestConfig} from "axios";
+import {cookie} from "shared/utils/cookies.ts";
 
 class AxiosClient {
     private static instance: AxiosClient;
@@ -22,7 +23,9 @@ class AxiosClient {
     }
     private setupInterceptors(): void {
         this.axiosInstance.interceptors.request.use(config => {
-
+            if(config.method == 'post') {
+                config.data = {...config.data, user_code: cookie.get("user-token")}
+            }
             return config;
         })
 

@@ -42,3 +42,11 @@ export const Recommend: Record<string, any> = {
         ]
     },
 }
+
+export const convertLabel: Record<string, string> = {
+    "LD": "Conducting Art of Care",
+    "FM": "LG Fit&Max",
+    "KC": "Orchestrating Culinary Harmony",
+    "LV": "Curating the Essence of Living",
+    "AI": "Accompanying Your Future\n",
+}
