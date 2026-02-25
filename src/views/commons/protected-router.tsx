@@ -4,6 +4,7 @@ import {useEffect} from "react";
 
 export const ProtectedRouter = () => {
 
+    //TODO:: token check
     if (isTablet) return <Navigate to={"/promotion"} replace/>
 
     const topScroll = () => {

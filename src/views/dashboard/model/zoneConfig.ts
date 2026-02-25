@@ -59,7 +59,7 @@ export const ZONE_CONFIGS: Record<string, ZoneConfigType> = {
 	},
 
 	// LG Fit&Max
-	"Fit&Max": {
+	"FitMax": {
 		id: "4",
 		titleKey: "zone4_001",
 		descriptionKey: "zone4_002",
