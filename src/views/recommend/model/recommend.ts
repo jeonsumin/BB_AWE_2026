@@ -8,6 +8,7 @@ export const Recommend: Record<string, any> = {
             ""
         ]
     },
+    //LG Fit&Max
     "FM": {
         id: 4,
         title: "zone4_001",
@@ -16,6 +17,7 @@ export const Recommend: Record<string, any> = {
             ""
         ]
     },
+    //Orchestrating Culinary Harmony
     "KC": {
         id: 5,
         title: "zone5_001",
@@ -25,6 +27,7 @@ export const Recommend: Record<string, any> = {
             "zone5_006",
         ],
     },
+    //Curating the Essence of Living
     "LV": {
         id: 6,
         title: "zone6_001",
@@ -33,6 +36,7 @@ export const Recommend: Record<string, any> = {
             ""
         ]
     },
+    // Accompanying Your Future
     "AI": {
         id: 7,
         title: "zone7_001",
@@ -45,8 +49,8 @@ export const Recommend: Record<string, any> = {
 
 export const convertLabel: Record<string, string> = {
     "LD": "Conducting Art of Care",
-    "FM": "LG Fit&Max",
+    "FM": "LG FitMax",
     "KC": "Orchestrating Culinary Harmony",
     "LV": "Curating the Essence of Living",
-    "AI": "Accompanying Your Future\n",
+    "AI": "Accompanying Your Future",
 }

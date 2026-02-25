@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from "react";
 import {useModal} from "shared/config/ModalProvider";
 import {useDispatch} from "react-redux";
-import {updateReward} from "api/reward";
+import {updateReward} from "shared/api/reward";
 import {AppDispatch} from "store/store";
 import {fetchReward} from "store/appSlice";
 

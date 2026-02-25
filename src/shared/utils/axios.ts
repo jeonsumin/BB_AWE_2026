@@ -7,7 +7,7 @@ class AxiosClient {
 
     constructor() {
         this.axiosInstance = axios.create({
-            baseURL: import.meta.env.VIATE_APP_API_URL || "http://localhost:8080",
+            baseURL: import.meta.env.VITE_APP_API_URL || "http://localhost:8080",
             timeout: 5000,
             headers: {"Content-Type": "application/json"},
         })
@@ -30,8 +30,11 @@ class AxiosClient {
         })
 
         this.axiosInstance.interceptors.response.use(config => {
+            if(config.data.status == 200){
+                return config.data.data;
+            }
 
-            return config;
+            window.location.href = '/'
         })
     }
 

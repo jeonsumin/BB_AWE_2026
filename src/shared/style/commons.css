@@ -38,6 +38,7 @@ body {
 	box-sizing: border-box;
 	scroll-behavior: auto;
 	font-family: LG_EI_HEADLINE, sans-serif;
+
 }
 
 html,
@@ -52,6 +53,9 @@ body {
 div {
 	white-space: pre-line;
 	word-break: break-word;
+}
+* {
+	line-height: 150%;
 }
 
 .custom_button {

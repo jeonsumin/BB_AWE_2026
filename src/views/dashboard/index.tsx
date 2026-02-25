@@ -1,27 +1,54 @@
 import {currentTranslation} from "app/store/slice/lang-slice";
 import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
-import {useNavigate} from "react-router-dom";
+import {Navigate} from "react-router-dom";
 import {ROUTES} from "shared/config/routes";
 import Zone from "./components/Zone";
+import {Loading} from "shared/ui";
+import {checkQr} from "shared/api";
 
 const Dashboard = () => {
     const t = useSelector(currentTranslation);
-    const navigate = useNavigate();
+    const [loading, setLoading] = useState<boolean>(false);
     const [zoneItems, setClearStatus] = useState([
-            {id: "3", isClear: true, recommend: false},
-            {id: "4", isClear: false, recommend: false},
-            {id: "5", isClear: false, recommend: false},
-            {id: "6", isClear: false, recommend: false},
-            {id: "7", isClear: false, recommend: false}
+            {id: "Conducting Art of Care", isClear: false, recommend: false},
+            {id: "FitMax", isClear: false, recommend: false},
+            {id: "Orchestrating Culinary Harmony", isClear: false, recommend: false},
+            {id: "Curating the Essence of Living", isClear: false, recommend: false},
+            {id: "Accompanying Your Future", isClear: false, recommend: false}
         ]
     );
 
-    useEffect(() => {
-        const allCleared = Object.values(zoneItems).every((status) => status.isClear);
-        if (allCleared) navigate(ROUTES.SUCCESS_INFO);
-    }, [navigate]);
+    const allCleared = Object.values(zoneItems).every((status) => status.isClear);
 
+    const fetchData = () => {
+        checkQr()
+            .then((response: any) => {
+                const qrList: string[] = JSON.parse(response.qr || "[]");
+                const recommend: string | null = response.recommend;
+
+                setClearStatus((prev) =>
+                    prev.map(item => ({
+                        ...item,
+                        isClear: qrList.includes(item.id),
+                        recommend: recommend === item.id
+                    }))
+                );
+
+            })
+            .finally(() => {
+                setLoading(false);
+            })
+    }
+    useEffect(() => {
+        setLoading(true);
+
+        fetchData();
+    }, []);
+
+    if (allCleared) return <Navigate to={ROUTES.SUCCESS_INFO} replace/>
+
+    if (loading) return <Loading/>
 
 
     return (

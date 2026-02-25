@@ -16,31 +16,31 @@ export const ZONE: Record<string, TypeZone> = {
         src: "/assets/images/dashboard_id_2"
     },
 
-    "3": {
+    "Conducting Art of Care": {
         id: "3",
         title: "智慧关爱演绎区",
         src: "/assets/images/dashboard_id_3"
     },
 
-    "4": {
+    "FitMax": {
         id: "4",
         title: "智能适配优化区",
         src: "/assets/images/dashboard_id_4"
     },
 
-    "5": {
+    "Orchestrating Culinary Harmony": {
         id: "5",
         title: "智慧烹饪协同区",
         src: "/assets/images/dashboard_id_5"
     },
 
-    "6": {
+    "Curating the Essence of Living": {
         id: "6",
         title: "生活美学甄选区",
         src: "/assets/images/dashboard_id_6"
     },
 
-    "7": {
+    "Accompanying Your Future": {
         id: "7",
         title: "未来生活共创区",
         src: "/assets/images/dashboard_id_7"

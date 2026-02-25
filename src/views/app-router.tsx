@@ -14,6 +14,7 @@ import Survey from "./recommend";
 import Dashboard from "./dashboard";
 import SuccessInfo from "./successInfo";
  import { QrScan } from "./qr-scanner";
+ import {Awe} from "views/awe";
 
 export const AppRouter = () => {
 	const dispatch: AppDispatch = useDispatch();
@@ -47,6 +48,7 @@ export const AppRouter = () => {
 				<MobileView>
 					<Routes>
 						<Route path="/components" element={<Components />}></Route>
+						<Route path={ROUTES.AWE} element={<Awe />}></Route>
 						<Route index path={ROUTES.WELCOME} element={<Welcome />} />
 						<Route element={<PageLayout />}>
 							<Route path={ROUTES.RECOMMEND} element={<Survey />} />
