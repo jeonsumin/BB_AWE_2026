@@ -33,7 +33,7 @@
       "app/*": ["./app/*"],
       "views/*": ["./views/*"],
       "widgets/*": ["./widgets/*"],
-      "assets/*": ["./assets/*"],
+      "api/*": ["./api/*"],
       "components/*": ["./components/*"],
       "features/*": ["./features/*"],
       "entities/*": ["./entities/*"],

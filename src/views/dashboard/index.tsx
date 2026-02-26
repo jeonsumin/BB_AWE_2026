@@ -5,7 +5,7 @@ import {Navigate} from "react-router-dom";
 import {ROUTES} from "shared/config/routes";
 import Zone from "./components/Zone";
 import {Loading} from "shared/ui";
-import {checkQr} from "shared/api";
+import {aweService} from "shared/api/awe.service.ts";
 
 const Dashboard = () => {
     const t = useSelector(currentTranslation);
@@ -22,7 +22,7 @@ const Dashboard = () => {
     const allCleared = Object.values(zoneItems).every((status) => status.isClear);
 
     const fetchData = () => {
-        checkQr()
+        aweService.selectQr
             .then((response: any) => {
                 const qrList: string[] = JSON.parse(response.qr || "[]");
                 const recommend: string | null = response.recommend;
@@ -49,7 +49,6 @@ const Dashboard = () => {
     if (allCleared) return <Navigate to={ROUTES.SUCCESS_INFO} replace/>
 
     if (loading) return <Loading/>
-
 
     return (
         <div>

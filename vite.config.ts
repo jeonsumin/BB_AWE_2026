@@ -20,7 +20,7 @@ export default defineConfig({
                 entities: srcPath('entities'),
                 features: srcPath('features'),
                 widgets: srcPath('widgets'),
-                assets: srcPath('assets'),
+                api: srcPath('api'),
                 components: srcPath('components'),
                 store: srcPath('store'),
             }
