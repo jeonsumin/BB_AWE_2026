@@ -47,10 +47,10 @@ export default function DebugPanel({ logs, onClear, onReport }: any) {
                 >
 
                     <div className={"flex gap-2"}>
-                        <button onClick={onClear}>Clear</button>
+                        <button onClick={onClear} className={"bg-blue-300 text-foreground font-bold rounded-xs px-5"}>Clear</button>
                         <button
                             onClick={onReport}
-                            className={"bg-[#ffa502] text-black rounded-md px-5 hidden"}
+                            className={"bg-[#ffa502] text-black rounded-xs px-5 font-bold"}
                         >
                             🚨 버그 신고 보내기
                         </button>
