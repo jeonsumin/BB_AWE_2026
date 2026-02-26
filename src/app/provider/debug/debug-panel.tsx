@@ -45,11 +45,12 @@ export default function DebugPanel({ logs, onClear, onReport }: any) {
                         fontSize: 12,
                     }}
                 >
-                    <div style={{ display: 'flex', gap: 8 }}>
+
+                    <div className={"flex gap-2"}>
                         <button onClick={onClear}>Clear</button>
                         <button
                             onClick={onReport}
-                            style={{ background: '#ffa502', color: '#000', fontWeight: 'bold' }}
+                            className={"bg-[#ffa502] text-black rounded-md px-5 hidden"}
                         >
                             🚨 버그 신고 보내기
                         </button>

@@ -1,6 +1,6 @@
 export const getQr = async () => {
     return {
-        'qr': `[]`,
+        'qr': `["Accompanying Your Future"]`,
         'recommend': "Accompanying Your Future",
     };
 }

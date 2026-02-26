@@ -89,6 +89,7 @@ class DebugStore {
     sendBugReport() {
         /**
          * TODO: 로그 수집 API 구현 후 활성화
+         *      어떤 버그인지 내용 추가할 수 있게 수정
         const report = this.createBugReport();
 
         try {
