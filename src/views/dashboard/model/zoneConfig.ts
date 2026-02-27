@@ -2,7 +2,7 @@ export type StampMethod = {
 	labelKey: string;
 	descriptionKey: string;
 	sessionData?: Array<{ titleKey: string; timeKey: string }>;
-	captionKey?:Array<{labelKey: string;}>
+	captionKey?: Array<{ labelKey: string }>;
 };
 
 export type ZoneConfigType = {
@@ -59,7 +59,7 @@ export const ZONE_CONFIGS: Record<string, ZoneConfigType> = {
 	},
 
 	// LG Fit&Max
-	"FitMax": {
+	FitMax: {
 		id: "4",
 		titleKey: "zone4_001",
 		descriptionKey: "zone4_002",
@@ -84,8 +84,8 @@ export const ZONE_CONFIGS: Record<string, ZoneConfigType> = {
 		id: "5",
 		titleKey: "zone5_001",
 		descriptionKey: "zone5_002",
-		captionKey:"zone5_005",
-		cationSubKey:"zone5_006",
+		captionKey: "zone5_005",
+		cationSubKey: "zone5_006",
 		headerImage: "/assets/images/orchestrating.png",
 		hasStampSection: true,
 		stampImage: "/assets/images/stamp_zone5.png",
@@ -145,10 +145,7 @@ export const ZONE_CONFIGS: Record<string, ZoneConfigType> = {
 					{ titleKey: "zone7_010", timeKey: "zone7_017" },
 					{ titleKey: "zone7_011", timeKey: "zone7_018" },
 				],
-				captionKey: [
-					{labelKey: "zone7_019"},
-					{labelKey: "zone7_020"},
-				]
+				captionKey: [{ labelKey: "zone7_019" }, { labelKey: "zone7_020" }],
 			},
 			{
 				labelKey: "comm_006",

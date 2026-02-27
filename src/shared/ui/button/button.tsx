@@ -33,7 +33,7 @@ export const Button = ({
 			(action ? (
 				<img src={`/assets/images/icn_check2.svg`} alt="icn_check2" />
 			) : (
-				<Check className="action" stroke={"#E6E1D6"} />
+				<Check className="action" stroke={"var(--lg-gray-5)"} />
 			))}
 	</button>
 );
