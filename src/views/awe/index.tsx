@@ -14,6 +14,7 @@ export const Awe = () => {
             .then((response: any) => {
                 console.log(response)
                 if (response.status === 200) navigate(ROUTES.DASHBOARD);
+                else navigate(ROUTES.HOME);
             })
         // .finally(() => {
         //     navigate(ROUTES.DASHBOARD);

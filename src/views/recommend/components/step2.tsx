@@ -4,6 +4,7 @@ import {useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {Button} from "shared/ui";
 import {convertLabel} from "views/recommend/model/recommend";
+import {setSurvey} from "shared/api/awe.api";
 
 type StepProps = {
     onClick: (value: string) => void;
@@ -107,9 +108,12 @@ export const Step2 = ({onClick}: StepProps) => {
             survey,
             result: convertLabel[res]
         }
-        console.log(param);
+        // console.log(param);
+        setSurvey(param).then((response: any) => {
+            if(response.status === 200) onClick(res);
+        })
 
-        onClick(res);
+
 
     }
 
