@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:prod": "tsc -b && cross-env NODE_ENV=prod vite build --mode prod",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -40,6 +41,7 @@
     "@typescript-eslint/parser": "^8.54.0",
     "@vitejs/plugin-react-swc": "^4.2.3",
     "axios": "^1.13.5",
+    "cross-env": "^10.1.0",
     "eslint": "^9.39.2",
     "eslint-define-config": "^2.1.0",
     "eslint-plugin-import": "^2.32.0",

@@ -3,7 +3,7 @@ import {useState, useRef, useEffect} from "react";
 import {useSelector} from "react-redux";
 import {useModal} from "shared/hook";
 import {Button} from "shared/ui";
-import {setReward} from "shared/api/awe.api.ts";
+import {setReward} from "shared/api/awe.api";
 
 const Reword = () => {
     const currentCode = '0312'

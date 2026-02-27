@@ -1,6 +1,6 @@
 import {useSelector} from "react-redux";
 import {Desktop, layoutSelector, Mobile} from "app/layout";
-import {MobileHeader} from "shared/ui/mobile-header.tsx";
+import {MobileHeader} from "shared/ui/mobile-header";
 
 export const PageLayout = () => {
     const layout = useSelector(layoutSelector);

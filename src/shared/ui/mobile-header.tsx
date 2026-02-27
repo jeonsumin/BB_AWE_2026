@@ -1,5 +1,5 @@
 import { useSelector } from "react-redux";
-import { layoutSelector } from "app/store/slice/layout-slice.ts";
+import { layoutSelector } from "app/store/slice/layout-slice";
 
 export const MobileHeader = () => {
 	const layout = useSelector(layoutSelector);

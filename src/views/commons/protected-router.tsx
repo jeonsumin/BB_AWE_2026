@@ -5,7 +5,7 @@ import {useEffect} from "react";
 export const ProtectedRouter = () => {
 
     //TODO:: token check
-    if (isTablet) return <Navigate to={"/promotion"} replace/>
+    // if (isTablet) return <Navigate to={"/promotion"} replace/>
 
     const topScroll = () => {
         const scrollableMain = document.querySelector("main.scrollbar"); // 클래스명 기준으로 선택

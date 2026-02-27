@@ -3,7 +3,7 @@ import {currentTranslation} from "app/store/slice/lang-slice";
 import {useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {Button} from "shared/ui";
-import {convertLabel} from "views/recommend/model/recommend.ts";
+import {convertLabel} from "views/recommend/model/recommend";
 
 type StepProps = {
     onClick: (value: string) => void;

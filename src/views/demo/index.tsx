@@ -1,7 +1,7 @@
 import {useModal} from "shared/hook";
 import {useForm} from "react-hook-form";
 import {Button, Input, Label, Select, Switch, Checkbox} from "shared/ui";
-import {InputField, SelectField, SwitchField} from "shared/ui/form-group-component.tsx";
+import {InputField, SelectField, SwitchField} from "shared/ui/form-group-component";
 
 export const Components = () => {
     const {control} = useForm();

@@ -1,6 +1,6 @@
 import {forwardRef} from "react";
 import clsx from "clsx";
-import {CheckboxProps} from "./checkbox.types.ts";
+import {CheckboxProps} from "./checkbox.types";
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     ({label, className, disabled, ...props}, ref) => {

@@ -1,6 +1,6 @@
 import {PageLayout} from "./ui/base-layout";
 import {Mobile} from "./ui/mobile";
 import {Desktop} from "./ui/desktop";
-import {layoutSelector, layoutSlice } from "../store/slice/layout-slice.ts";
+import {layoutSelector, layoutSlice } from "../store/slice/layout-slice";
 
 export {PageLayout, Mobile, Desktop, layoutSelector, layoutSlice}

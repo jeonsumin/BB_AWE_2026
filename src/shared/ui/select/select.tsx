@@ -1,6 +1,6 @@
 import {forwardRef} from "react";
 import clsx from "clsx";
-import {SelectProps} from "./select.types.ts";
+import {SelectProps} from "./select.types";
 import {Triangle} from "lucide-react";
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(

@@ -7,6 +7,7 @@ const srcPath = (...paths: string[]) => path.resolve(__dirname, 'src', ...paths)
 
 // https://vite.dev/config/
 export default defineConfig({
+        base: '/',
         server: {
             port: 3000,
             allowedHosts: true,

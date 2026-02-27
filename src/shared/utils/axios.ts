@@ -1,5 +1,5 @@
 import axios, {AxiosInstance, AxiosRequestConfig} from "axios";
-import {cookie} from "shared/utils/cookies.ts";
+import {cookie} from "shared/utils/cookies";
 
 class AxiosClient {
     private static instance: AxiosClient;
@@ -34,7 +34,7 @@ class AxiosClient {
                 return config.data.data;
             }
 
-            window.location.href = '/'
+            // window.location.href = '/'
         })
     }
 

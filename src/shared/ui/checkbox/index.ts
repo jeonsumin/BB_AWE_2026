@@ -1,5 +1,5 @@
-import { CheckBox} from './checkbox.tsx'
+import { Checkbox } from './checkbox'
 
 export {
-    CheckBox
+    Checkbox
 }

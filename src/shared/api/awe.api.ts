@@ -1,4 +1,4 @@
-import $axios from "shared/utils/axios.ts";
+import $axios from "shared/utils/axios";
 
 export const checkQr = async () => {
     return await $axios.post("/check_qr");

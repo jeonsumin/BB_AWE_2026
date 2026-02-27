@@ -1,4 +1,4 @@
-import { ButtonProps } from "./button.types.ts";
+import { ButtonProps } from "./button.types";
 import clsx from "clsx";
 import { Check } from "lucide-react";
 

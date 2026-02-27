@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import QrScanner from "qr-scanner";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "shared/config/routes.ts";
-import {createScanner} from "./qr.data.ts";
+import { ROUTES } from "shared/config/routes";
+import {createScanner} from "./qr.data";
 
 export const useQrScan = () => {
 	const navigate = useNavigate();

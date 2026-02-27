@@ -5,7 +5,7 @@ import {Navigate} from "react-router-dom";
 import {ROUTES} from "shared/config/routes";
 import Zone from "./components/Zone";
 import {Loading} from "shared/ui";
-import {aweService} from "shared/api/awe.service.ts";
+import {aweService} from "shared/api/awe.service";
 
 const Dashboard = () => {
     const t = useSelector(currentTranslation);

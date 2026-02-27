@@ -3,8 +3,8 @@ import {useEffect} from "react";
 import {useSelector} from "react-redux";
 
 import {Button} from "shared/ui";
-import {appStateSelector} from "app/store/slice/app-slice.ts";
-import {Recommend} from "../model/recommend.ts";
+import {appStateSelector} from "app/store/slice/app-slice";
+import {Recommend} from "../model/recommend";
 
 type StepProps = {
     onClick: () => void;

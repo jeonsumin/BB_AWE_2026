@@ -1,3 +1,3 @@
-import {Switch} from './switch.tsx'
+import {Switch} from './switch'
 
 export {Switch}

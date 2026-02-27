@@ -2,9 +2,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ModalProvider } from "app/provider";
 import { Components } from "views/demo";
-import { ProtectedRouter } from "views/commons/protected-router.tsx";
+import { ProtectedRouter } from "views/commons/protected-router";
 import { Welcome } from "views/welcome";
-import { ROUTES } from "shared/config/routes.ts";
+import { ROUTES } from "shared/config/routes";
 import { Promotion } from "views/promotion";
 import { PageLayout } from "app/layout";
 import { useDispatch } from "react-redux";

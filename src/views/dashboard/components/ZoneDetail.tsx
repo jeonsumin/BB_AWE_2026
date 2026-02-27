@@ -1,7 +1,7 @@
 import {currentTranslation} from "app/store/slice/lang-slice";
 import {useSelector} from "react-redux";
 
-import {ZONE_CONFIGS, ZoneConfigType} from "../model/zoneConfig.ts";
+import {ZONE_CONFIGS, ZoneConfigType} from "../model/zoneConfig";
 import {Button} from "shared/ui";
 import {useNavigate} from "react-router-dom";
 import {ROUTES} from "shared/config/routes";

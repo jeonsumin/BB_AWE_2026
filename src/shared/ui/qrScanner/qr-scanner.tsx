@@ -1,4 +1,4 @@
-import { useQrScan } from "./useQrScan.ts";
+import { useQrScan } from "./useQrScan";
 
 export const QrScanner = () => {
 	const { videoRef } = useQrScan();

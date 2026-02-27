@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
 import { useEffect } from "react";
-import { setMobileHeader } from "app/store/slice/layout-slice.ts";
+import { setMobileHeader } from "app/store/slice/layout-slice";
 
 type Props = {
 	headerComponentName?: string;

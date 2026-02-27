@@ -1,6 +1,6 @@
 import {useSelector} from "react-redux";
 import {currentTranslation} from "app/store/slice/lang-slice";
-import {ZONE} from "../model/zoneItem.ts";
+import {ZONE} from "../model/zoneItem";
 import {useModal} from "shared/hook";
 import ZoneDetail from "./ZoneDetail";
 

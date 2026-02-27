@@ -1,7 +1,7 @@
 import {combineReducers} from "@reduxjs/toolkit";
 import {layoutSlice} from "app/layout";
-import {langSlice} from "app/store/slice/lang-slice.ts";
-import {appSlice} from "app/store/slice/app-slice.ts";
+import {langSlice} from "app/store/slice/lang-slice";
+import {appSlice} from "app/store/slice/app-slice";
 
 
 export const RootReducer = combineReducers({

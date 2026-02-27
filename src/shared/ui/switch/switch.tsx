@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
-import { SwitchProps } from "./switch.types.ts";
+import { SwitchProps } from "./switch.types";
 
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     ({ className, checked, ...props }, ref) => {

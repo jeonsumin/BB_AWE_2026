@@ -5,7 +5,7 @@ import {useSelector} from "react-redux";
 import {useLayout, useModal} from "shared/hook";
 import {Button, Loading} from "shared/ui";
 import Reword from "./components/Reword";
-import {checkReward} from "shared/api/awe.api.ts";
+import {checkReward} from "shared/api/awe.api";
 
 const SuccessInfo = () => {
     const t = useSelector(currentTranslation);
