@@ -30,8 +30,8 @@ class AxiosClient {
         })
 
         this.axiosInstance.interceptors.response.use(config => {
-            if(config.data.status == 200){
-                return config.data.data;
+            if(config.status == 200){
+                return config.data;
             }
 
             // window.location.href = '/'

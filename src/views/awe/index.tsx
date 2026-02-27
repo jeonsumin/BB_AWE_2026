@@ -11,12 +11,13 @@ export const Awe = () => {
         console.log(type)
 
         setEx(type)
-            .then((response) => {
+            .then((response: any) => {
                 console.log(response)
+                if (response.status === 200) navigate(ROUTES.DASHBOARD);
             })
-            .finally(() => {
-                navigate(ROUTES.DASHBOARD);
-            })
+        // .finally(() => {
+        //     navigate(ROUTES.DASHBOARD);
+        // })
 
     }, []);
 

@@ -37,8 +37,7 @@ const SuccessInfo = () => {
         window.addEventListener("reword-complete", rewordComplete);
         checkReward()
             .then((response: any) => {
-                console.log(response);
-                if (response.REWARD) {
+                if (response.data.REWARD) {
                     setIsSuccess(true);
                 }
             })

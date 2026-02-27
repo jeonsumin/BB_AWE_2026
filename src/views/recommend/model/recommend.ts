@@ -49,7 +49,7 @@ export const Recommend: Record<string, any> = {
 
 export const convertLabel: Record<string, string> = {
     "LD": "Conducting Art of Care",
-    "FM": "LG FitMax",
+    "FM": "FitMax",
     "KC": "Orchestrating Culinary Harmony",
     "LV": "Curating the Essence of Living",
     "AI": "Accompanying Your Future",

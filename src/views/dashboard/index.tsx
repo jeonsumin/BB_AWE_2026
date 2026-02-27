@@ -21,11 +21,12 @@ const Dashboard = () => {
 
     const allCleared = Object.values(zoneItems).every((status) => status.isClear);
 
-    const fetchData = () => {
-        aweService.selectQr
+    const fetchData = async () => {
+        aweService.selectQr()
             .then((response: any) => {
-                const qrList: string[] = JSON.parse(response.qr || "[]");
-                const recommend: string | null = response.recommend;
+                console.log(response)
+                const qrList: string[] = JSON.parse(response.data.qr || "[]");
+                const recommend: string | null = response.data.recommend;
 
                 setClearStatus((prev) =>
                     prev.map(item => ({
@@ -34,10 +35,8 @@ const Dashboard = () => {
                         recommend: recommend === item.id
                     }))
                 );
-
-            })
-            .finally(() => {
                 setLoading(false);
+
             })
     }
     useEffect(() => {

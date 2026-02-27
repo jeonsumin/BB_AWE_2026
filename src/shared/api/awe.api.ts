@@ -8,6 +8,10 @@ export const checkReward = async () => {
     return await $axios.post("/check_reward");
 }
 
+export const setSurvey = async (survey: any) => {
+    return await $axios.post("/set_survey", {...survey});
+}
+
 export const setEx = async (type: string) => {
     return await $axios.post("/set_ex", {'qr': type})
 }
