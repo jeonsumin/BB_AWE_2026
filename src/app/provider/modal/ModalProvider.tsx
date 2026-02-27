@@ -6,6 +6,7 @@ type ModalOptions = {
 	body?: ReactNode;
 	isLogo?: boolean;
 	onClick?: () => void;
+	titleImgSrc?: string;
 };
 
 type AlertOptions = {
@@ -67,6 +68,7 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
 					body={modalOption.body}
 					isLogo={modalOption.isLogo}
 					closeModal={modalClose}
+					titleImgSrc={modalOption.titleImgSrc}
 				/>
 			)}
 			{alertOption && (

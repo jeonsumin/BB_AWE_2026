@@ -6,15 +6,17 @@ type Props = {
 	isLogo?: boolean;
 	body?: ReactNode;
 	closeModal?: () => void;
+	titleImgSrc?: string;
 };
 
-export const Modal = ({ title, isLogo, body, closeModal }: Props) => (
+export const Modal = ({ title, isLogo, body, closeModal, titleImgSrc }: Props) => (
 	<>
 		<div className={"fixed left-0 top-0 h-screen w-full bg-white z-[99999] flex flex-col"}>
-			<div
-				className={`modal_header ${isLogo ? "logo" : ""} flex items-center justify-center px-[16px] h-[50px]`}
-			>
-				<h1 className="text-foreground text-[16px] font-extrabold">{title}</h1>
+			<div className={`modal_header ${isLogo ? "logo" : ""} flex items-center justify-center px-[16px] h-[50px]`}>
+				<div className="flex items-center gap-2">
+					{titleImgSrc && <img src={titleImgSrc} alt="titleImg" />}
+					<h1 className="text-foreground text-[16px] font-extrabold">{title}</h1>
+				</div>
 				<button className="absolute right-[16px]" onClick={closeModal} aria-label="닫기">
 					<X size={16} className="text-[var(--bk)]" />
 				</button>

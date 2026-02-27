@@ -4,7 +4,6 @@ import {useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {Button} from "shared/ui";
 import {convertLabel} from "views/recommend/model/recommend";
-import {setSurvey} from "shared/api/awe.api";
 
 type StepProps = {
     onClick: (value: string) => void;
@@ -86,6 +85,7 @@ export const Step2 = ({onClick}: StepProps) => {
 
         // 4. 동률 처리
         if (topGroups.length === 1) {
+            console.log(topGroups)
             return topGroups[0];
         }
 
@@ -107,15 +107,9 @@ export const Step2 = ({onClick}: StepProps) => {
             survey,
             result: convertLabel[res]
         }
+        console.log(param);
 
-        setSurvey(param)
-            .then((response:any) => {
-                console.log(response)
-
-                if(response.status == 200)
-                    onClick(res);
-            })
-
+        onClick(res);
 
     }
 
