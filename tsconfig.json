@@ -12,7 +12,7 @@
     "allowJs": false,
     "skipLibCheck": true,
     "noEmit": true,
-    "incremental": true,
+    "incremental": false,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "jsx": "react-jsx",
