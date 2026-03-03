@@ -38,11 +38,9 @@ const SuccessInfo = () => {
         checkReward()
             .then((response: any) => {
                 console.log(response);
-                if (response.REWARD) {
+                if (response.data.REWARD == "Y") {
                     setIsSuccess(true);
                 }
-            })
-            .finally(() => {
                 setLoading(false)
             })
         return () => {

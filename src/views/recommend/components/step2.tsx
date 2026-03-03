@@ -5,6 +5,9 @@ import {useDispatch, useSelector} from "react-redux";
 import {Button} from "shared/ui";
 import {convertLabel} from "views/recommend/model/recommend";
 import {setSurvey} from "shared/api/awe.api";
+import {useModal} from "shared/hook";
+import {useNavigate} from "react-router-dom";
+import {ROUTES} from "shared/config/routes";
 
 type StepProps = {
     onClick: (value: string) => void;
@@ -12,7 +15,9 @@ type StepProps = {
 
 export const Step2 = ({onClick}: StepProps) => {
     const t = useSelector(currentTranslation);
+    const navigate = useNavigate();
     const [selectedItems, setSelectedItems] = useState<string[]>([]);
+    const {showAlert, alertClose} = useModal();
     const dispatch = useDispatch<AppDispatch>();
 
     const checkedItem = [
@@ -109,10 +114,22 @@ export const Step2 = ({onClick}: StepProps) => {
             result: convertLabel[res]
         }
         // console.log(param);
-        setSurvey(param).then((response: any) => {
-            if(response.status === 200) onClick(res);
-        })
+        setSurvey(param)
+            .then((response: any) => {
+                if (response.status === 200) onClick(res);
 
+                if (response.status === 409) {
+                    showAlert({
+                        title: "서베이",
+                        message: "참여한 이력이 있습니다.",
+                        onConfirm: () => {
+                            alertClose();
+                            navigate(ROUTES.DASHBOARD);
+                        }
+                    })
+                }
+
+            })
 
 
     }

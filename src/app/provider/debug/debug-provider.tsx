@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {debugStore} from './debug-store';
 import DebugPanel from './debug-panel';
+import {cookie} from "shared/utils/cookies";
 
 let initialized = false;
 
@@ -46,7 +47,8 @@ export default function DebugProvider({children}: any) {
             });
         });
 
-        // fetch intercept
+        /**
+         * fetch intercept
         const originalFetch = window.fetch;
 
         window.fetch = async (...args) => {
@@ -73,11 +75,48 @@ export default function DebugProvider({children}: any) {
                 throw err;
             }
         };
+         */
+
+        let pressTimer: any;
+        const startPress = () => {
+            pressTimer = setTimeout(() => {
+                if(cookie.get("debug")){
+                    cookie.remove("debug");
+                    window.location.reload();
+                    return;
+                }
+                cookie.set("debug", true);
+                window.location.reload();
+            }, 5000)
+        }
+
+        const cancelPress = () => {
+            clearTimeout(pressTimer);
+        }
+
+        window.addEventListener("mousedown", startPress);
+        window.addEventListener("touchstart", startPress);
+
+        window.addEventListener("mouseup", cancelPress);
+        window.addEventListener("mouseleave", cancelPress);
+        window.addEventListener("touchend", cancelPress);
+
+        return () => {
+            window.removeEventListener("mousedown", startPress);
+            window.removeEventListener("touchstart", startPress);
+            window.removeEventListener("mouseup", cancelPress);
+            window.removeEventListener("mouseleave", cancelPress);
+            window.removeEventListener("touchend", cancelPress);
+        };
+
+
     }, []);
 
     const isDebug =
         process.env.NODE_ENV === 'development' ||
-        window.location.search.includes('debug=true');
+        window.location.search.includes('debug=true') ||
+        cookie.get("debug")
+    ;
 
     return (
         <>

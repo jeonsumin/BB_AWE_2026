@@ -19,3 +19,7 @@ export const setEx = async (type: string) => {
 export const setReward = async () => {
     return await $axios.post("/set_reward");
 }
+
+export const getToken = async () => {
+    return await $axios.post("/me");
+}

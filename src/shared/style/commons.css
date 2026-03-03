@@ -94,7 +94,11 @@ div {
 
 .custom_bg {
 	max-width: var(--maxWidth);
-	position: fixed;
+	/*position: fixed;*/
+	position: absolute;
+	top:0;
+	left:0;
+	height: 100%;
 	background: linear-gradient(129deg, #fd312e 21.48%, #f914eb 61.91%, #b432f5 78.82%, #8227ff 94.99%);
 }
 

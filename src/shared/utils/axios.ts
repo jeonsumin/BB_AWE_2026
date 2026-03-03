@@ -1,4 +1,5 @@
-import axios, {AxiosInstance, AxiosRequestConfig} from "axios";
+import { debugStore } from "app/provider/debug/debug-store";
+import axios, {AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse} from "axios";
 import {cookie} from "shared/utils/cookies";
 
 class AxiosClient {
@@ -26,6 +27,7 @@ class AxiosClient {
             if(config.method == 'post') {
                 config.data = {...config.data, user_code: cookie.get("user-token")}
             }
+
             return config;
         })
 
