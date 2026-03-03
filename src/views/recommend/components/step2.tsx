@@ -8,6 +8,7 @@ import {setSurvey} from "shared/api/awe.api";
 import {useModal} from "shared/hook";
 import {useNavigate} from "react-router-dom";
 import {ROUTES} from "shared/config/routes";
+import {aweService} from "shared/api/awe.service";
 
 type StepProps = {
     onClick: (value: string) => void;
@@ -114,7 +115,7 @@ export const Step2 = ({onClick}: StepProps) => {
             result: convertLabel[res]
         }
         // console.log(param);
-        setSurvey(param)
+        aweService.updateSurvey(param)
             .then((response: any) => {
                 if (response.status === 200) onClick(res);
 
