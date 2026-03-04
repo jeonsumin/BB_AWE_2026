@@ -18,3 +18,9 @@ export const updateSurvey = async () => {
         status: 200,
     }
 }
+
+export const userInfo = async () => {
+    return {
+        data: "abc01234"
+    }
+}

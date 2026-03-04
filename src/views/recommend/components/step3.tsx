@@ -36,7 +36,7 @@ export const Step3 = ({onClick}: StepProps) => {
                     <p className="text-center text-lg-gray-2">
                         {t("join_202")}
                     </p>
-                    <img src={`/assets/images/step3_recommend_${result.recommend}.png`} alt="Step 3 Map"/>
+                    <img src={`/assets/images/step3_recommend_${result.recommend}.gif`} alt="Step 3 Map"/>
                     {/* 카피덱 */}
                     <div className="text-center  text-lg-gray-2">
                         {

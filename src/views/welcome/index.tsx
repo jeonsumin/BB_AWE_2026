@@ -15,7 +15,7 @@ export const Welcome = () => {
     const isProd = import.meta.env.MODE === 'development'
 
     const submit = () => {
-        getToken()
+        aweService.userInfo()
             .then((response: any) => {
                 console.log(response);
                 if (response.status !== 200) {

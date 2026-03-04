@@ -56,7 +56,7 @@ const Dashboard = () => {
                 <div className="text-center font-semibold text-xl text-foreground">
                     {t("dashboard_002")}
                 </div>
-                <img src='/assets/images/dashboard_id_0.png' alt='dashboard_id_0.png'/>
+                <img src='/assets/images/dashboard_id_0.gif' alt='dashboard_id_0.png'/>
 
                 <div className="flex gap-[8px]">
                     <Zone id="1"/>
