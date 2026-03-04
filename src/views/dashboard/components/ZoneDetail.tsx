@@ -63,7 +63,7 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 							</div>
 							<div className="flex flex-col gap-[16px] pt-[24px] pb-[40px] bg-white">
 								{config.stampMethods?.map((method, index) => (
-									<div key={index} className="flex flex-col gap-2 items-center ">
+									<div key={index} className="flex flex-col gap-2 items-center last:text-[12px]">
 										{method.labelKey && (
 											<div className="font-bold rounded-[60px] text-black bg-lg-gray-6 py-1 px-3 w-fit font-fz-da-hei-b02s">
 												{t(method.labelKey)}
