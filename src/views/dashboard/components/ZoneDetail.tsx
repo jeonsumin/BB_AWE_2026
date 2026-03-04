@@ -32,7 +32,7 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 	return (
 		<div className="bg-lg-gray-6 min-h-[calc(100dvh-50px)]">
 			<img src={config.headerImage} alt={t(config.titleKey)} className="w-full" />
-			<div className="pt-10 px-4">
+			<div className="px-4">
 				<div className="flex flex-col items-center gap-[24px]">
 					<img src="/assets/images/logo_furon_4.gif" alt="Logo Furon" width={100} />
 					<p className="text-center text-lg-gray-2">{t(config.descriptionKey)}</p>
@@ -54,7 +54,7 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 
 				{config.hasStampSection && (
 					<>
-						<div className="mt-[40px] text-center font-semibold leading-[130%] text-[20px] text-black">
+						<div className="mt-[40px] text-center font-semibold leading-[130%] text-[20px] text-black font-fz-da-hei-b02s">
 							{t("comm_004")}
 						</div>
 						<div className="rounded-[24px] overflow-hidden mt-[24px] mb-[40px]">
@@ -63,16 +63,22 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 							</div>
 							<div className="flex flex-col gap-[16px] pt-[24px] pb-[40px] bg-white">
 								{config.stampMethods?.map((method, index) => (
-									<div
-										key={index}
-										className="flex flex-col gap-2 items-center last:font-semibold last:text-xs"
-									>
+									<div key={index} className="flex flex-col gap-2 items-center ">
 										{method.labelKey && (
-											<div className="font-bold rounded-[60px] bg-lg-gray-6 py-1 px-3 w-fit">
+											<div className="font-bold rounded-[60px] text-black bg-lg-gray-6 py-1 px-3 w-fit font-fz-da-hei-b02s">
 												{t(method.labelKey)}
 											</div>
 										)}
-										<p className="text-center text-lg-gray-2 px-4 ">{t(method.descriptionKey)}</p>
+										{method.descriptionKey && (
+											<p className="text-center text-lg-gray-2 px-4 ">
+												{t(method.descriptionKey)}
+											</p>
+										)}
+										{method.descriptionSubKey && (
+											<p className="text-center px-4 text-[12px] text-black">
+												{t(method.descriptionSubKey)}
+											</p>
+										)}
 
 										{method.sessionData && (
 											<div className="w-full px-[24px]">
@@ -80,18 +86,18 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 													{method.sessionData.map((session, idx) => (
 														<div
 															key={idx}
-															className="flex items-center justify-center gap-[16px] py-[12px] px-[10px] border-b border-solid border-lg-gray-5"
+															className="flex items-center justify-center gap-[56px] py-[12px]  border-b border-solid border-lg-gray-5"
 														>
-															<div className="font-bold w-[100px] text-center bg-[linear-gradient(111deg,#FD312E_29.77%,#F914EB_58.97%,#B432F5_71.18%,#8227FF_82.86%)] bg-clip-text [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] text-transparent">
+															<div className="font-fz-da-hei-b02s w-[75px] text-center bg-[linear-gradient(111deg,#FD312E_29.77%,#F914EB_58.97%,#B432F5_71.18%,#8227FF_82.86%)] bg-clip-text [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] text-transparent">
 																{t(session.titleKey)}
 															</div>
-															<div className="w-[144px]">{t(session.timeKey)}</div>
+															<div className="w-[60px]">{t(session.timeKey)}</div>
 														</div>
 													))}
 												</div>
 											</div>
 										)}
-										<div className="text-xs font-semibold">
+										<div className="text-xs text-black text-center">
 											{method.captionKey &&
 												method.captionKey.map((caption) => <p>{t(caption.labelKey)}</p>)}
 										</div>

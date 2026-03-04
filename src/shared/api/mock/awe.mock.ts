@@ -1,26 +1,18 @@
-export const getQr = async () => {
-    return {
-        data: {
-            'qr': `["Accompanying Your Future"]`,
-            'recommend': "Accompanying Your Future",
-        }
-    };
-}
+export const getQr = async () => ({
+	data: {
+		qr: `["Orchestrating Culinary Harmony", "Curating the Essence of Living"]`,
+		recommend: "Accompanying Your Future",
+	},
+});
 
-export const getReward = async () => {
-    return {
-        "REWARD": "",
-    }
-}
+export const getReward = async () => ({
+	REWARD: "",
+});
 
-export const updateSurvey = async () => {
-    return {
-        status: 200,
-    }
-}
+export const updateSurvey = async () => ({
+	status: 200,
+});
 
-export const userInfo = async () => {
-    return {
-        data: "abc01234"
-    }
-}
+export const userInfo = async () => ({
+	data: "abc01234",
+});

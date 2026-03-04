@@ -19,6 +19,7 @@ const BianNumber = ({ deviceType = "mobile" }: BianProps) => (
             text-lg-gray-2
 			z-50
 			absolute left-1/2 -translate-x-1/2
+			font-fz-da-hei-b02s
 			${deviceType === "mobile" ? "bottom-4 text-[12px]" : "bottom-15 text-[16px]"}
 			`}
 	>
