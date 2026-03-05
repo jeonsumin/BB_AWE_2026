@@ -35,15 +35,15 @@ const SuccessInfo = () => {
 		};
 
 		window.addEventListener("reword-complete", rewordComplete);
-		checkReward().then((response: any) => {
-			console.log(response);
-			if (response.data.REWARD == "Y") {
-				setIsSuccess(true);
-			}
-			setLoading(false);
-		});
+		// checkReward().then((response: any) => {
+		// 	console.log(response);
+		// 	if (response.data.REWARD == "Y") {
+		// 		setIsSuccess(true);
+		// 	}
+		// 	setLoading(false);
+		// });
 
-		//setLoading(false);
+		setLoading(false);
 		return () => {
 			window.removeEventListener("reword-complete", rewordComplete);
 		};

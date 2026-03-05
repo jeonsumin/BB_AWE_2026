@@ -39,7 +39,7 @@ export const Step3 = ({ onClick }: StepProps) => {
 					<img src={`/assets/images/step3_recommend_${result.recommend}.gif`} alt="Step 3 Map" />
 					<div className="text-center  text-lg-gray-2">{t(recommend.desc)}</div>
 					{recommend.section && (
-						<div className="text-center flex flex-col gap-6">
+						<div className="w-full text-center flex flex-col gap-6">
 							<div className=" bg-lg-gray-1 text-white rounded-md py-10 flex flex-col gap-6">
 								<img
 									src="/assets/images/LG_logo_signature.svg"

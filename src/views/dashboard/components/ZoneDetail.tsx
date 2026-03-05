@@ -6,6 +6,7 @@ import { Button } from "shared/ui";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "shared/config/routes";
 import { useModal } from "shared/hook";
+import { useEffect } from "react";
 
 type ZoneDetailProps = {
 	zoneId: string;
@@ -17,6 +18,10 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 	const t = useSelector(currentTranslation);
 
 	const config: ZoneConfigType | undefined = ZONE_CONFIGS[zoneId];
+
+	useEffect(() => {
+		console.log(config);
+	}, [config]);
 
 	const qrScan = () => {
 		// if (config.qrKey) {
@@ -63,25 +68,32 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 							</div>
 							<div className="flex flex-col gap-[16px] pt-[24px] pb-[40px] bg-white">
 								{config.stampMethods?.map((method, index) => (
-									<div key={index} className="flex flex-col gap-2 items-center last:text-[12px]">
+									<div
+										key={index}
+										className={`flex flex-col items-center ${!method.descriptionSubKey ? "last:text-[12px]" : "first:pb-4"}`}
+									>
 										{method.labelKey && (
-											<div className="font-bold rounded-[60px] text-black bg-lg-gray-6 py-1 px-3 w-fit font-fz-da-hei-b02s">
+											<div
+												className={`font-bold rounded-[60px] text-black bg-lg-gray-6 py-1 px-3 w-fit font-fz-da-hei-b02s`}
+											>
 												{t(method.labelKey)}
 											</div>
 										)}
 										{method.descriptionKey && (
-											<p className="text-center text-lg-gray-2 px-4 ">
+											<p
+												className={`text-center text-lg-gray-2 ${method.labelKey ? "py-4" : ""} ${config.id === "7" ? "pb-0" : ""}`}
+											>
 												{t(method.descriptionKey)}
 											</p>
 										)}
 										{method.descriptionSubKey && (
-											<p className="text-center px-4 text-[12px] text-black">
+											<p className={`text-center px-4 text-[12px] text-black`}>
 												{t(method.descriptionSubKey)}
 											</p>
 										)}
 
 										{method.sessionData && (
-											<div className="w-full px-[24px]">
+											<div className="w-full px-[24px] pb-3">
 												<div style={{ borderTop: "1px solid var(--lg-gray-5)" }}>
 													{method.sessionData.map((session, idx) => (
 														<div
@@ -97,10 +109,13 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 												</div>
 											</div>
 										)}
-										<div className="text-xs text-black text-center">
-											{method.captionKey &&
-												method.captionKey.map((caption) => <p>{t(caption.labelKey)}</p>)}
-										</div>
+										{method.captionKey && (
+											<div className="text-xs text-black text-center pb-4">
+												{method.captionKey.map((caption, idx) => (
+													<p key={idx}>{t(caption.labelKey)}</p>
+												))}
+											</div>
+										)}
 									</div>
 								))}
 							</div>

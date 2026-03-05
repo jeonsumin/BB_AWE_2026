@@ -51,7 +51,7 @@ export const Welcome = () => {
 						{t("join_001")}
 					</p>
 
-					<p className="absolute top-[calc(100dvh*510/740)] left-1/2 -translate-x-1/2 z-1 w-full">
+					<p className="absolute top-[calc(100dvh*540/740)] left-1/2 -translate-x-1/2 z-1 w-full">
 						{t("main_002")}
 					</p>
 				</div>
