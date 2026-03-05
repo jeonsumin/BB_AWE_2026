@@ -19,7 +19,7 @@ export const Welcome = () => {
 			console.log(response);
 			if (response.status !== 200) {
 				if (!isProd) {
-					window.location.href = "https://lgawe/api/scan";
+					window.location.href = "https://lgawe.cn/api/scan";
 				} else {
 					cookie.set("user-token", "abc01234");
 				}
