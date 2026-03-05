@@ -16,7 +16,7 @@ export const Welcome = () => {
 
 	const submit = () => {
 		aweService.userInfo().then((response: any) => {
-			console.log(response);
+			console.log('welcome :: ',response);
 			if (response.status !== 200) {
 				if (!isProd) {
 					window.location.href = "https://lgawe.cn/api/scan";
@@ -26,13 +26,13 @@ export const Welcome = () => {
 			} else {
 				cookie.set("user-token", response.data);
 
-				if (response.result.SURVEY_RESULT) {
+				if (response.result !== null) {
 					navigate(ROUTES.DASHBOARD);
 					return;
 				}
 			}
-
 			navigate(ROUTES.RECOMMEND);
+
 		});
 	};
 
@@ -49,16 +49,16 @@ export const Welcome = () => {
 					<h1 className="text-[32px] w-full font-fz-da-hei-b02s leading-9">{t("main_001")}</h1>
 					<p className="mt-[111px] text-[28px] font-fz-da-hei-b02s">{t("join_001")}</p>
 					<p className="mt-[167px]">{t("main_002")}</p>
+				</div>
 					<div className="w-full px-5 z-1 font-fz-lan-ting-hei-s-db-gb mt-[64px]">
 						<Button className="w-full" onClick={submit}>
 							{t("comm_001")}
 						</Button>
 					</div>
-				</div>
+			<BianNumber />
 			</div>
 			<div className="absolute inset-x-0 top-20 h-[calc(100dvh*(152/740))] bg-[linear-gradient(180deg,#000_0%,rgba(0,0,0,0)_100%)] z-6"></div>
 			<div className="absolute inset-x-0  bottom-0 h-[42.85%] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,#000_54.25%)]"></div>
-			<BianNumber />
 		</div>
 	);
 };

@@ -10,7 +10,7 @@ export const Step1 = ({ onClick }: StepProps) => {
 	const t = useSelector(currentTranslation);
 
 	return (
-		<div className="h-[calc(100dvh-100px)] relative">
+		<div>
 			<img src="/assets/images/step1_1.png" alt="Step 1" />
 			<div className="pt-10 px-4">
 				<div className="flex flex-col items-center gap-[24px] text-lg-gray-2">

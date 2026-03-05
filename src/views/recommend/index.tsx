@@ -28,7 +28,7 @@ const Survey = () => {
 	}, [step, navigate]);
 
 	return (
-		<div className="bg-lg-gray-6 min-h-[calc(100dvh-50px)] pb-10">
+		<div>
 			<StepByStep step={step} context={CreateStepContext(stepContext, stepHandler, zone, type)} />
 		</div>
 	);

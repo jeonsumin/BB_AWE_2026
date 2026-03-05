@@ -35,9 +35,9 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 	};
 
 	return (
-		<div className="bg-lg-gray-6 min-h-[calc(100dvh-50px)]">
+		<div className="bg-lg-gray-6 min-h-[calc(100dvh-10px)]">
 			<img src={config.headerImage} alt={t(config.titleKey)} className="w-full" />
-			<div className="px-4">
+			<div className="px-4 pb-[40px]">
 				<div className="flex flex-col items-center gap-[24px]">
 					<img src="/assets/images/logo_furon_4.gif" alt="Logo Furon" width={100} />
 					<p className="text-center text-lg-gray-2">{t(config.descriptionKey)}</p>
@@ -93,7 +93,7 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 										)}
 
 										{method.sessionData && (
-											<div className="w-full px-[24px] pb-3">
+											<div className="w-full px-[24px] pb-3 mt-6">
 												<div style={{ borderTop: "1px solid var(--lg-gray-5)" }}>
 													{method.sessionData.map((session, idx) => (
 														<div
@@ -120,7 +120,7 @@ const ZoneDetail = ({ zoneId }: ZoneDetailProps) => {
 								))}
 							</div>
 						</div>
-						<div className="pb-10">
+						<div>
 							<Button onClick={qrScan} className="w-full h-[54px]">
 								{t("comm_003")}
 							</Button>

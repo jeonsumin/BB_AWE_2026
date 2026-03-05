@@ -18,7 +18,7 @@ const BianNumber = ({ deviceType = "mobile" }: BianProps) => (
             [text-underline-position:from-font]
             text-lg-gray-2
 			z-50
-			absolute left-1/2 -translate-x-1/2
+			mx-auto min-w-[50%] flex justify-center py-5
 			font-fz-da-hei-b02s
 			${deviceType === "mobile" ? "bottom-4 text-[12px]" : "bottom-15 text-[16px]"}
 			`}

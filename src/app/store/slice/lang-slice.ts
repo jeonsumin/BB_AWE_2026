@@ -22,7 +22,7 @@ const translations = async (): Promise<Record<Lang, Record<string, string>>> => 
 
 const getInitialLang = (): Lang => {
 	const saved = localStorage.getItem("lang");
-	if (SUPPORTED_LANGS.includes(saved as Lang)) return saved as Lang;
+	// if (SUPPORTED_LANGS.includes(saved as Lang)) return saved as Lang;
 	return "CN";
 };
 

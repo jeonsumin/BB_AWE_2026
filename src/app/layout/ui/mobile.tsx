@@ -13,13 +13,11 @@ export const Mobile = (props: Props) => {
 	const layout = useSelector((state: RootState) => state.layout);
 	return (
 		<div className="w-full max-w-[var(--maxWidth)]">
-			<div className="max-w-screen-sm mx-auto absolute w-full bg-white scrollbar-hide ">
+			<div className="max-w-screen-sm mx-auto w-full scrollbar-hide bg-lg-gray-6">
 				{layout.hasHeader && headerSlot}
-				<div className="w-full scrollbar modal-container-view relative min-h-[calc(100dvh-50px)]">
-					<main>
+				<div className="w-full scrollbar relative min-h-[calc(100dvh-50px)] bg-red">
 						<Outlet />
 						<BianNumber />
-					</main>
 				</div>
 			</div>
 			{layout.hasFooter && navigationSlot}

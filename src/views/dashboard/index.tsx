@@ -1,7 +1,7 @@
 import { currentTranslation } from "app/store/slice/lang-slice";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { Navigate } from "react-router-dom";
+import {Navigate, useNavigate} from "react-router-dom";
 import { ROUTES } from "shared/config/routes";
 import Zone from "./components/Zone";
 import { Loading } from "shared/ui";
@@ -9,6 +9,7 @@ import { aweService } from "shared/api/awe.service";
 
 const Dashboard = () => {
 	const t = useSelector(currentTranslation);
+    const navigate = useNavigate();
 	const [loading, setLoading] = useState<boolean>(false);
 	const [zoneItems, setClearStatus] = useState([
 		{ id: "Conducting Art of Care", isClear: false, recommend: false },
@@ -23,6 +24,10 @@ const Dashboard = () => {
 	const fetchData = async () => {
 		aweService.selectQr().then((response: any) => {
 			console.log(response);
+            if(response.status === 404) {
+                navigate(ROUTES.WELCOME);
+            }
+
 			const qrList: string[] = JSON.parse(response.data.qr || "[]");
 			const recommend: string | null = response.data.recommend;
 
