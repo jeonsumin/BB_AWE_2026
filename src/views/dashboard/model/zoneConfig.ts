@@ -1,6 +1,7 @@
 export type StampMethod = {
 	labelKey: string;
-	descriptionKey: string;
+	descriptionKey?: string;
+	descriptionSubKey?: string;
 	sessionData?: Array<{ titleKey: string; timeKey: string }>;
 	captionKey?: Array<{ labelKey: string }>;
 };
@@ -115,10 +116,12 @@ export const ZONE_CONFIGS: Record<string, ZoneConfigType> = {
 			{
 				labelKey: "comm_005",
 				descriptionKey: "zone6_003",
+				descriptionSubKey: "zone6_005",
 			},
 			{
 				labelKey: "comm_006",
 				descriptionKey: "zone6_004",
+				descriptionSubKey: "zone6_006",
 			},
 		],
 		qrKey: "curating",
@@ -145,7 +148,7 @@ export const ZONE_CONFIGS: Record<string, ZoneConfigType> = {
 					{ titleKey: "zone7_010", timeKey: "zone7_017" },
 					{ titleKey: "zone7_011", timeKey: "zone7_018" },
 				],
-				captionKey: [{ labelKey: "zone7_019" }, { labelKey: "zone7_020" }],
+				captionKey: [{ labelKey: "zone7_019" }, { labelKey: "zone7_021" }],
 			},
 			{
 				labelKey: "comm_006",
@@ -153,7 +156,7 @@ export const ZONE_CONFIGS: Record<string, ZoneConfigType> = {
 			},
 			{
 				labelKey: "",
-				descriptionKey: "zone7_021",
+				descriptionSubKey: "zone7_020",
 			},
 		],
 		qrKey: "accompanying",

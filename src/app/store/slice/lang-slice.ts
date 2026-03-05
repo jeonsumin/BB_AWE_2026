@@ -23,7 +23,7 @@ const translations = async (): Promise<Record<Lang, Record<string, string>>> => 
 const getInitialLang = (): Lang => {
 	const saved = localStorage.getItem("lang");
 	if (SUPPORTED_LANGS.includes(saved as Lang)) return saved as Lang;
-	return "KR";
+	return "CN";
 };
 
 export const fetchTranslations = createAsyncThunk("lang/fetchTranslations", translations);

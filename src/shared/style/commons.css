@@ -33,11 +33,26 @@
 		url("fonts/LGEIHeadlineTTF-Regular.woff2") format("woff2");
 }
 
+@font-face {
+	font-family: "FZDaHei-B02S";
+	src: url("fonts/FZDaHei.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "FZLanTingHeiS-R-GB";
+	src: url("fonts/FZLanTingHei.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "FZLanTingHeiS-DB-GB";
+	src: url("fonts/FZLanTingHeiMid.woff2") format("woff2");
+}
+
 html,
 body {
 	box-sizing: border-box;
 	scroll-behavior: auto;
-	font-family: LG_EI_HEADLINE, sans-serif;
+	font-family: "FZLanTingHeiS-R-GB", sans-serif;
 }
 
 html,
@@ -47,14 +62,27 @@ body {
 	-ms-text-size-adjust: none; /* Internet Explorer */
 	-moz-text-size-adjust: none; /* Firefox */
 	-o-text-size-adjust: none; /* Opera */
+	overscroll-behavior-x: none;
+	overscroll-behavior-y: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+label,
+a {
+	user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	-webkit-touch-callout: none;
 }
 
 div {
 	white-space: pre-line;
 	word-break: break-word;
-}
-* {
-	line-height: 150%;
 }
 
 .custom_button {
@@ -96,8 +124,8 @@ div {
 	max-width: var(--maxWidth);
 	/*position: fixed;*/
 	position: absolute;
-	top:0;
-	left:0;
+	top: 0;
+	left: 0;
 	height: 100%;
 	background: linear-gradient(129deg, #fd312e 21.48%, #f914eb 61.91%, #b432f5 78.82%, #8227ff 94.99%);
 }

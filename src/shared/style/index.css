@@ -53,6 +53,10 @@
 	--color-lg-gray-6: var(--lg-gray-6);
 	--color-lg-gray-7: var(--lg-gray-7);
 	--color-black: var(--black);
+
+	--font-fz-da-hei-b02s: "FZDaHei-B02S";
+	--font-fz-lan-ting-hei-s-r-gb: "FZLanTingHeiS-R-GB";
+	--font-fz-lan-ting-hei-s-db-gb: "FZLanTingHeiS-DB-GB";
 }
 
 :root {

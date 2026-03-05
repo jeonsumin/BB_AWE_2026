@@ -82,7 +82,9 @@ const Reword = () => {
 		<div className="bg-lg-gray-6 min-h-full pb-[40px] relative">
 			<div className="pt-10 px-4">
 				<div className="flex flex-col items-center gap-[16px]">
-					<p className="text-center font-semibold leading-[130%] text-[20px] text-black">{t("result_101")}</p>
+					<p className="font-fz-da-hei-b02s text-center font-semibold leading-[130%] text-[24px] text-black">
+						{t("result_101")}
+					</p>
 					<p className="text-center  text-lg-gray-2">{t("result_102")}</p>
 				</div>
 				<div className="mt-[24px] flex justify-center gap-[8px]">
@@ -104,7 +106,9 @@ const Reword = () => {
 					))}
 				</div>
 				{isValidation && (
-					<div className="text-center text-primary text-[14px] font-semibold mt-[8px]">{t("result_103")}</div>
+					<div className="text-center text-primary text-[14px] font-semibold mt-[8px] font-fz-da-hei-b02s">
+						{t("result_103")}
+					</div>
 				)}
 
 				<div
