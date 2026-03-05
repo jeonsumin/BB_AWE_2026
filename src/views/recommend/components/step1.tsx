@@ -19,7 +19,7 @@ export const Step1 = ({ onClick }: StepProps) => {
 					<p className="text-center">{t("join_003")}</p>
 				</div>
 			</div>
-			<div className="px-4 absolute bottom-0 w-full">
+			<div className="px-4 mt-[110px] w-full">
 				<Button onClick={onClick} className="w-full">
 					{t("comm_002")}
 				</Button>
