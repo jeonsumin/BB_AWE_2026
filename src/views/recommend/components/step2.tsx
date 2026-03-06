@@ -115,16 +115,6 @@ export const Step2 = ({ onClick }: StepProps) => {
 		aweService.updateSurvey(param).then((response: any) => {
 			if (response.status === 200) onClick(res);
 
-			if (response.status === 409) {
-				showAlert({
-					title: "서베이",
-					message: "참여한 이력이 있습니다.",
-					onConfirm: () => {
-						alertClose();
-						navigate(ROUTES.DASHBOARD);
-					},
-				});
-			}
 		});
 	};
 
