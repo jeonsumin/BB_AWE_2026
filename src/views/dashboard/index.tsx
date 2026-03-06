@@ -6,6 +6,7 @@ import { ROUTES } from "shared/config/routes";
 import Zone from "./components/Zone";
 import { Loading } from "shared/ui";
 import { aweService } from "shared/api/awe.service";
+import {useLayout} from "shared/hook";
 
 const Dashboard = () => {
 	const t = useSelector(currentTranslation);
@@ -18,6 +19,10 @@ const Dashboard = () => {
 		{ id: "Curating the Essence of Living", isClear: false, recommend: false },
 		{ id: "Accompanying Your Future", isClear: false, recommend: false },
 	]);
+
+	useLayout({
+		hasHeader: true,
+	})
 
 	const allCleared = Object.values(zoneItems).every((status) => status.isClear);
 
